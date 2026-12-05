@@ -36,16 +36,40 @@ class Answer(BaseModel):
         return self
 
 
+class SourceRef(BaseModel):
+    id: str
+    url: str = ""
+    rel_path: str
+    line_start: int
+    line_end: int
+    title: str = ""
+
+
 class RunRecord(BaseModel):
+    question_id: str = ""
     question: str
     mode: Literal["baseline", "agent"]
     scheme: str
     status: str
     answer: str
+    missing_info: str = ""
     source_ids: list[str] = Field(default_factory=list)
+    sources: list[SourceRef] = Field(default_factory=list)
+    retrieved_ids: list[str] = Field(default_factory=list)
     context_ids: list[str] = Field(default_factory=list)
     validation: dict = Field(default_factory=dict)
     elapsed_s: float = 0.0
     llm_calls: int = 0
     tool_calls: dict = Field(default_factory=dict)
     stop_reason: str = ""
+    error_stage: str = ""
+    error: str = ""
+
+
+class ManualReview(BaseModel):
+    question_id: str
+    mode: Literal["baseline", "agent"]
+    grade: Literal["full", "partial", "incorrect", "unreviewed"] = "unreviewed"
+    citations_support_all_facts: bool | None = None
+    correct_insufficient: bool | None = None
+    notes: str = ""

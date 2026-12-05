@@ -10,5 +10,9 @@ from src.db.vector_index import vector_search as qdrant_search
 def vector_search(settings: Settings, question: str, k: int | None = None, scheme: str | None = None) -> list[RetrievedChunk]:
     k = k or settings.top_k
     scheme = scheme or settings.chunking
-    vec = embed_texts(settings, [question])[0]
-    return qdrant_search(get_client(settings), scheme, vec, k)
+    vector = embed_texts(settings, [question])[0]
+    client = get_client(settings)
+    try:
+        return qdrant_search(client, scheme, vector, k)
+    finally:
+        client.close()
