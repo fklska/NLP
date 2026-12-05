@@ -4,71 +4,80 @@
     "type": "direct",
     "question": "Какой тип индекса PostgreSQL создаёт по умолчанию, если не указан USING?",
     "expected_facts": ["По умолчанию создаётся B-tree индекс"],
-    "expected_sources": ["docs/indexes/indexes-btree.md"],
+    "expected_sources": ["docs/indexes/indexes-types.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-types.html"],
     "note": ""
   },
   {
     "id": "q02",
     "type": "direct",
-    "question": "Для каких типов данных обычно применяют GIN-индексы?",
-    "expected_facts": ["Полнотекстовый поиск, tsvector, массивы, hstore и podobные составные значения"],
-    "expected_sources": ["docs/indexes/indexes-gin.md"],
+    "question": "Для каких данных предназначен GIN-индекс и какие условия он умеет ускорять?",
+    "expected_facts": ["GIN предназначен для значений с несколькими компонентами, например массивов", "Он эффективно проверяет наличие заданных компонентов"],
+    "expected_sources": ["docs/indexes/indexes-types.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-types.html"],
     "note": ""
   },
   {
     "id": "q03",
     "type": "direct",
     "question": "Что такое BRIN-индекс и для каких данных он подходит?",
-    "expected_facts": ["Хранит сводную информацию о диапазонах строк, подходит для больших таблиц с физически упорядоченными данными"],
-    "expected_sources": ["docs/indexes/indexes-brin.md"],
+    "expected_facts": ["BRIN хранит сводные данные о диапазонах физически соседних блоков", "Подходит для больших таблиц с корреляцией физического порядка и значений колонки"],
+    "expected_sources": ["docs/indexes/indexes-types.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-types.html"],
     "note": ""
   },
   {
     "id": "q04",
     "type": "paraphrased",
     "question": "Когда движок может вернуть результат прямо из индекса и избежать обращения к строкам таблицы?",
-    "expected_facts": ["Index-only scan", "visibility map", "все нужные columns есть в индексе"],
-    "expected_sources": ["docs/indexes/indexes-btree.md"],
-    "note": "Формулировка перефразирована: в документации термины index-only scan и visibility map."
+    "expected_facts": ["Все требуемые колонки должны быть доступны из индекса", "Тип индекса должен поддерживать index-only scan", "Строки должны быть видимы по visibility map"],
+    "expected_sources": ["docs/indexes/indexes-index-only-scans.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-index-only-scans.html"],
+    "note": ""
   },
   {
     "id": "q05",
     "type": "paraphrased",
-    "question": "Какие индексы позволяют искать документы по наборам слов без обращения к самим документам?",
-    "expected_facts": ["GIN", "обратный индекс по словам (inverted index)"],
-    "expected_sources": ["docs/indexes/indexes-gin.md"],
+    "question": "Как индекс находит записи по отдельным элементам массива, не сканируя каждое значение целиком?",
+    "expected_facts": ["GIN использует обратный индекс по компонентам составного значения", "Для каждого компонента хранится отдельная индексная запись"],
+    "expected_sources": ["docs/indexes/indexes-types.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-types.html"],
     "note": ""
   },
   {
     "id": "q06",
     "type": "paraphrased",
-    "question": "Как устроены индексы для запросов с несколькими критериями отбора и какой класс операторов для них используют?",
-    "expected_facts": ["multicolumn / composite indexes", "GiST для составных пространственных запросов"],
-    "expected_sources": ["docs/indexes/indexes-gist.md"],
+    "question": "Когда один многоколоночный B-tree эффективен для запросов с несколькими условиями и как порядок колонок влияет на его использование?",
+    "expected_facts": ["Многоколоночный B-tree наиболее эффективен при условиях на ведущие колонки", "Условие только на не ведущую колонку существенно ограничивает эффективность"],
+    "expected_sources": ["docs/indexes/indexes-multicolumn.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-multicolumn.html"],
     "note": ""
   },
   {
     "id": "q07",
     "type": "multi_source",
     "question": "Почему B-tree может ускорить ORDER BY ... LIMIT и как проверить по плану запроса, что отдельной сортировки нет?",
-    "expected_facts": ["B-tree хранит ключи отсортированными", "в плане нет узла Sort, есть Index Scan + Limit"],
-    "expected_sources": ["docs/indexes/indexes-btree.md", "docs/query-plans/using-explain.md"],
+    "expected_facts": ["B-tree возвращает ключи в отсортированном порядке, совместимом с ORDER BY", "В плане есть Index Scan или Index Only Scan и Limit, но отсутствует узел Sort"],
+    "expected_sources": ["docs/indexes/indexes-ordering.md", "docs/query-plans/using-explain.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-ordering.html", "https://www.postgresql.org/docs/17/using-explain.html"],
     "note": ""
   },
   {
     "id": "q08",
     "type": "multi_source",
-    "question": "Чем Index Scan отличается от Bitmap Scan в плане EXPLAIN и когда PostgreSQL выбирает Bitmap?",
-    "expected_facts": ["BitmapHeapScan собирается из BitmapOr/BitmapAnd", "выбор зависит от доли строк и доступной памяти"],
-    "expected_sources": ["docs/query-plans/using-explain.md", "docs/indexes/indexes-gin.md"],
+    "question": "Как PostgreSQL объединяет несколько индексов в плане запроса и как это отражается в EXPLAIN?",
+    "expected_facts": ["Bitmap Index Scan строит битовые карты строк", "BitmapAnd и BitmapOr объединяют карты нескольких индексов", "Bitmap Heap Scan читает строки по итоговой карте"],
+    "expected_sources": ["docs/indexes/indexes-bitmap-scans.md", "docs/query-plans/using-explain.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-bitmap-scans.html", "https://www.postgresql.org/docs/17/using-explain.html"],
     "note": ""
   },
   {
     "id": "q09",
     "type": "multi_source",
-    "question": "Какие узлы плана EXPLAIN показывают использование индекса и как увидеть фактические числа строк и времени?",
-    "expected_facts": ["Index Scan / Index Only Scan / Bitmap Index Scan", "EXPLAIN ANALYZE"],
-    "expected_sources": ["docs/query-plans/using-explain.md", "docs/indexes/indexes-intro.md"],
+    "question": "Какие узлы плана EXPLAIN показывают использование индекса и как увидеть фактические числа строк и время?",
+    "expected_facts": ["Index Scan, Index Only Scan и Bitmap Index Scan показывают использование индекса", "EXPLAIN ANALYZE добавляет фактическое время и число строк"],
+    "expected_sources": ["docs/query-plans/using-explain.md", "docs/indexes/indexes-index-only-scans.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/using-explain.html", "https://www.postgresql.org/docs/17/indexes-index-only-scans.html"],
     "note": ""
   },
   {
@@ -77,7 +86,8 @@
     "question": "Сколько миллисекунд займёт запрос на моём сервере при 100 параллельных пользователях?",
     "expected_facts": [],
     "expected_sources": [],
-    "note": "В корпусе нет данных о производительности конкретного сервера и поведении при параллельной нагрузке — ответа нет."
+    "expected_urls": [],
+    "note": "Нет схемы, данных, плана, характеристик сервера и результатов нагрузочного тестирования."
   },
   {
     "id": "q11",
@@ -85,7 +95,8 @@
     "question": "Сколько места на диске займёт моя таблица после загрузки миллиона строк?",
     "expected_facts": [],
     "expected_sources": [],
-    "note": "Размер зависит от схемы и данных пользователя; в корпусе таких сведений нет."
+    "expected_urls": [],
+    "note": "Неизвестны схема, типы и содержимое строк, индексы, TOAST и коэффициенты заполнения."
   },
   {
     "id": "q12",
@@ -93,6 +104,7 @@
     "question": "Какой сервер нужен, чтобы мой запрос всегда выполнялся быстрее 10 мс при пиковой нагрузке?",
     "expected_facts": [],
     "expected_sources": [],
-    "note": "Документация не содержит гарантий по времени выполнения и требований к железу под конкретную нагрузку."
+    "expected_urls": [],
+    "note": "Корпус не содержит требований к оборудованию и гарантий задержки для конкретной нагрузки."
   }
 ]
