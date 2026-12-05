@@ -4,3 +4,4 @@ __pycache__/
 index_store/
 sample_corpus/
 sample_index/
+data/raw/
