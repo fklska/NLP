@@ -1,0 +1,18 @@
+{
+  "_comment": "Черновик манифеста PostgreSQL 17. Слаги страниц 11.8-11.12 уточните по оглавлению https://www.postgresql.org/docs/17/indexes.html и поправьте status на 'ok'. Файлы вне этого списка тоже обрабатываются ingest ( кладутся в corpus/extra/ ).",
+  "pages": [
+    {"file": "indexes-intro.html", "url": "https://www.postgresql.org/docs/17/indexes-intro.html", "title": "11.1. Introduction (Indexes)", "target": "docs/indexes/indexes-intro.md", "status": "todo"},
+    {"file": "indexes-btree.html", "url": "https://www.postgresql.org/docs/17/indexes-btree.html", "title": "11.2. B-Tree", "target": "docs/indexes/indexes-btree.md", "status": "todo"},
+    {"file": "indexes-hash.html", "url": "https://www.postgresql.org/docs/17/indexes-hash.html", "title": "11.3. Hash", "target": "docs/indexes/indexes-hash.md", "status": "todo"},
+    {"file": "indexes-gist.html", "url": "https://www.postgresql.org/docs/17/indexes-gist.html", "title": "11.4. GiST", "target": "docs/indexes/indexes-gist.md", "status": "todo"},
+    {"file": "indexes-spgist.html", "url": "https://www.postgresql.org/docs/17/indexes-spgist.html", "title": "11.5. SP-GiST", "target": "docs/indexes/indexes-spgist.md", "status": "todo"},
+    {"file": "indexes-gin.html", "url": "https://www.postgresql.org/docs/17/indexes-gin.html", "title": "11.6. GIN", "target": "docs/indexes/indexes-gin.md", "status": "todo"},
+    {"file": "indexes-brin.html", "url": "https://www.postgresql.org/docs/17/indexes-brin.html", "title": "11.7. BRIN", "target": "docs/indexes/indexes-brin.md", "status": "todo"},
+    {"file": "TODO-11.8.html", "url": "", "title": "11.8 (уточнить)", "target": "docs/indexes/indexes-11-8.md", "status": "todo"},
+    {"file": "TODO-11.9.html", "url": "", "title": "11.9 (уточнить)", "target": "docs/indexes/indexes-11-9.md", "status": "todo"},
+    {"file": "TODO-11.10.html", "url": "", "title": "11.10 (уточнить)", "target": "docs/indexes/indexes-11-10.md", "status": "todo"},
+    {"file": "TODO-11.11.html", "url": "", "title": "11.11 (уточнить)", "target": "docs/indexes/indexes-11-11.md", "status": "todo"},
+    {"file": "TODO-11.12.html", "url": "", "title": "11.12 (уточнить)", "target": "docs/indexes/indexes-11-12.md", "status": "todo"},
+    {"file": "using-explain.html", "url": "https://www.postgresql.org/docs/17/using-explain.html", "title": "14.1. Using EXPLAIN", "target": "docs/query-plans/using-explain.md", "status": "ok"}
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q01",
+    "type": "direct",
+    "question": "Какой тип индекса PostgreSQL создаёт по умолчанию, если не указан USING?",
+    "expected_facts": ["По умолчанию создаётся B-tree индекс"],
+    "expected_sources": ["docs/indexes/indexes-btree.md"],
+    "note": ""
+  },
+  {
+    "id": "q02",
+    "type": "direct",
+    "question": "Для каких типов данных обычно применяют GIN-индексы?",
+    "expected_facts": ["Полнотекстовый поиск, tsvector, массивы, hstore и podobные составные значения"],
+    "expected_sources": ["docs/indexes/indexes-gin.md"],
+    "note": ""
+  },
+  {
+    "id": "q03",
+    "type": "direct",
+    "question": "Что такое BRIN-индекс и для каких данных он подходит?",
+    "expected_facts": ["Хранит сводную информацию о диапазонах строк, подходит для больших таблиц с физически упорядоченными данными"],
+    "expected_sources": ["docs/indexes/indexes-brin.md"],
+    "note": ""
+  },
+  {
+    "id": "q04",
+    "type": "paraphrased",
+    "question": "Когда движок может вернуть результат прямо из индекса и избежать обращения к строкам таблицы?",
+    "expected_facts": ["Index-only scan", "visibility map", "все нужные columns есть в индексе"],
+    "expected_sources": ["docs/indexes/indexes-btree.md"],
+    "note": "Формулировка перефразирована: в документации термины index-only scan и visibility map."
+  },
+  {
+    "id": "q05",
+    "type": "paraphrased",
+    "question": "Какие индексы позволяют искать документы по наборам слов без обращения к самим документам?",
+    "expected_facts": ["GIN", "обратный индекс по словам (inverted index)"],
+    "expected_sources": ["docs/indexes/indexes-gin.md"],
+    "note": ""
+  },
+  {
+    "id": "q06",
+    "type": "paraphrased",
+    "question": "Как устроены индексы для запросов с несколькими критериями отбора и какой класс операторов для них используют?",
+    "expected_facts": ["multicolumn / composite indexes", "GiST для составных пространственных запросов"],
+    "expected_sources": ["docs/indexes/indexes-gist.md"],
+    "note": ""
+  },
+  {
+    "id": "q07",
+    "type": "multi_source",
+    "question": "Почему B-tree может ускорить ORDER BY ... LIMIT и как проверить по плану запроса, что отдельной сортировки нет?",
+    "expected_facts": ["B-tree хранит ключи отсортированными", "в плане нет узла Sort, есть Index Scan + Limit"],
+    "expected_sources": ["docs/indexes/indexes-btree.md", "docs/query-plans/using-explain.md"],
+    "note": ""
+  },
+  {
+    "id": "q08",
+    "type": "multi_source",
+    "question": "Чем Index Scan отличается от Bitmap Scan в плане EXPLAIN и когда PostgreSQL выбирает Bitmap?",
+    "expected_facts": ["BitmapHeapScan собирается из BitmapOr/BitmapAnd", "выбор зависит от доли строк и доступной памяти"],
+    "expected_sources": ["docs/query-plans/using-explain.md", "docs/indexes/indexes-gin.md"],
+    "note": ""
+  },
+  {
+    "id": "q09",
+    "type": "multi_source",
+    "question": "Какие узлы плана EXPLAIN показывают использование индекса и как увидеть фактические числа строк и времени?",
+    "expected_facts": ["Index Scan / Index Only Scan / Bitmap Index Scan", "EXPLAIN ANALYZE"],
+    "expected_sources": ["docs/query-plans/using-explain.md", "docs/indexes/indexes-intro.md"],
+    "note": ""
+  },
+  {
+    "id": "q10",
+    "type": "no_answer",
+    "question": "Сколько миллисекунд займёт запрос на моём сервере при 100 параллельных пользователях?",
+    "expected_facts": [],
+    "expected_sources": [],
+    "note": "В корпусе нет данных о производительности конкретного сервера и поведении при параллельной нагрузке — ответа нет."
+  },
+  {
+    "id": "q11",
+    "type": "no_answer",
+    "question": "Сколько места на диске займёт моя таблица после загрузки миллиона строк?",
+    "expected_facts": [],
+    "expected_sources": [],
+    "note": "Размер зависит от схемы и данных пользователя; в корпусе таких сведений нет."
+  },
+  {
+    "id": "q12",
+    "type": "no_answer",
+    "question": "Какой сервер нужен, чтобы мой запрос всегда выполнялся быстрее 10 мс при пиковой нагрузке?",
+    "expected_facts": [],
+    "expected_sources": [],
+    "note": "Документация не содержит гарантий по времени выполнения и требований к железу под конкретную нагрузку."
+  }
+]
