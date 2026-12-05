@@ -1,0 +1,194 @@
+[
+  {
+    "question_id": "q01",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q01",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q02",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q02",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q03",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q03",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q04",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q04",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q05",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q05",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q06",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q06",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q07",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q07",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q08",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q08",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q09",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q09",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q10",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q10",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q11",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q11",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q12",
+    "mode": "baseline",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q12",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  }
+]
