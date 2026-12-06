@@ -1,0 +1,138 @@
+{
+  "question_id": "q05",
+  "question": "Как индекс находит записи по отдельным элементам массива, не сканируя каждое значение целиком?",
+  "max_tool_calls": 8,
+  "stop_reason": "model_finished",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_docs",
+      "args": {
+        "query": "GIN index array elements how it works inverted index"
+      },
+      "assistant_note": "Ищу в документации информацию о том, как GIN-индекс работает с массивами — как он находит записи по отдельным элементам.",
+      "result_ids": [
+        "8e2a225469aa70d3",
+        "746c770ab3febe35",
+        "9dfdbc94f9e37db2",
+        "fb15738c1125e331",
+        "79b169b6581a3b3b",
+        "6fa80a50278c9349"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "search_fulltext",
+      "next_args": {
+        "query": "GIN index array element lookup"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_fulltext",
+      "args": {
+        "query": "GIN index array element lookup"
+      },
+      "assistant_note": "Ищу в документации информацию о том, как GIN-индекс работает с массивами — как он находит записи по отдельным элементам.",
+      "result_ids": [
+        "8e2a225469aa70d3",
+        "ad4b12a618849520",
+        "da279e42bcfd8918",
+        "d59a9962bd450e3b",
+        "f60ae65f5d37a14f",
+        "746c770ab3febe35"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-types.md",
+        "start_line": 75,
+        "end_line": 110
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-types.md",
+        "start_line": 75,
+        "end_line": 110
+      },
+      "assistant_note": "Нашёл раздел о GIN. Прочитаю его полностью, чтобы получить детали механизма.",
+      "result_ids": [
+        "8e2a225469aa70d3",
+        "da279e42bcfd8918"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-types.md",
+          "line_start": 75,
+          "line_end": 97
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "finish",
+      "next_args": {}
+    }
+  ],
+  "record": {
+    "question_id": "q05",
+    "question": "Как индекс находит записи по отдельным элементам массива, не сканируя каждое значение целиком?",
+    "mode": "agent",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "GIN-индекс (Generalized Inverted Index) решает эту задачу, являясь **инвертированным индексом**. Он хранит **отдельную запись для каждого компонентного значения** (элемента массива). Благодаря такой структуре индекс может эффективно обрабатывать запросы, проверяющие наличие конкретного элемента в массиве, без необходимости сканировать все значения целиком. Поддерживаемые операторы для массивов: `<@`, `@>`, `=`, `&&`.",
+    "missing_info": "Фрагмент не описывает внутреннюю структуру инвертированного индекса (как именно организовано отображение от компонентного значения к набору строк, какие структуры данных используются на уровне страниц индекса, как работает поиск по конкретному элементу на уровне алгоритма).",
+    "source_ids": [
+      "8e2a225469aa70d3"
+    ],
+    "sources": [
+      {
+        "id": "8e2a225469aa70d3",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-GIN",
+        "rel_path": "docs/indexes/indexes-types.md",
+        "line_start": 75,
+        "line_end": 87,
+        "title": "11.2. Index Types"
+      }
+    ],
+    "retrieved_ids": [
+      "8e2a225469aa70d3",
+      "746c770ab3febe35",
+      "9dfdbc94f9e37db2",
+      "fb15738c1125e331",
+      "79b169b6581a3b3b",
+      "6fa80a50278c9349",
+      "ad4b12a618849520",
+      "da279e42bcfd8918",
+      "d59a9962bd450e3b",
+      "f60ae65f5d37a14f"
+    ],
+    "context_ids": [
+      "8e2a225469aa70d3",
+      "746c770ab3febe35",
+      "9dfdbc94f9e37db2"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 19.96,
+    "llm_calls": 4,
+    "tool_calls": {
+      "search_docs": 1,
+      "search_fulltext": 1,
+      "read_file": 1
+    },
+    "stop_reason": "model_finished",
+    "error_stage": "",
+    "error": ""
+  }
+}

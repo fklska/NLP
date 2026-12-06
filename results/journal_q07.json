@@ -1,0 +1,220 @@
+{
+  "question_id": "q07",
+  "question": "Почему B-tree может ускорить ORDER BY ... LIMIT и как проверить по плану запроса, что отдельной сортировки нет?",
+  "max_tool_calls": 8,
+  "stop_reason": "model_finished",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_docs",
+      "args": {
+        "query": "B-tree index ORDER BY LIMIT avoid sort query plan"
+      },
+      "assistant_note": "",
+      "result_ids": [
+        "6b7064275fdf8c19",
+        "e3bbe354feccc2b7",
+        "d8fc5a3a52b4bc99",
+        "6a7fec3164930a6f",
+        "67afb1aeb9ad7a30",
+        "d59a9962bd450e3b"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "search_fulltext",
+      "next_args": {
+        "query": "B-tree index ORDER BY LIMIT sort"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_fulltext",
+      "args": {
+        "query": "B-tree index ORDER BY LIMIT sort"
+      },
+      "assistant_note": "",
+      "result_ids": [
+        "17012b0def256e46",
+        "6b7064275fdf8c19",
+        "e3bbe354feccc2b7",
+        "d8fc5a3a52b4bc99",
+        "0ad7248e3afa34f5",
+        "d177a91b0dfb5d10"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-ordering.md"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-ordering.md"
+      },
+      "assistant_note": "Нашёл ключевой раздел 11.4. Прочитаю его полностью, а также раздел про EXPLAIN, чтобы показать, как убедиться в отсутствии сортировки в плане.",
+      "result_ids": [
+        "a62e11d28689a7d9",
+        "6b7064275fdf8c19"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-ordering.md",
+          "line_start": 1,
+          "line_end": 23
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 120,
+        "end_line": 180
+      }
+    },
+    {
+      "step": 4,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 120,
+        "end_line": 180
+      },
+      "assistant_note": "Нашёл ключевой раздел 11.4. Прочитаю его полностью, а также раздел про EXPLAIN, чтобы показать, как убедиться в отсутствии сортировки в плане.",
+      "result_ids": [
+        "f231d7b9a0901203",
+        "d8fc5a3a52b4bc99",
+        "17012b0def256e46",
+        "5f041bc50c14fc46",
+        "0cf9a9e6613f4ab5"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/query-plans/using-explain.md",
+          "line_start": 120,
+          "line_end": 180
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 126,
+        "end_line": 175
+      }
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 126,
+        "end_line": 175
+      },
+      "assistant_note": "Прочитаю дальше раздел EXPLAIN, чтобы показать явный Sort и Incremental Sort, а также как LIMIT влияет на выбор плана.",
+      "result_ids": [
+        "d8fc5a3a52b4bc99",
+        "17012b0def256e46",
+        "5f041bc50c14fc46",
+        "0cf9a9e6613f4ab5"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/query-plans/using-explain.md",
+          "line_start": 126,
+          "line_end": 175
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "finish",
+      "next_args": {}
+    }
+  ],
+  "record": {
+    "question_id": "q07",
+    "question": "Почему B-tree может ускорить ORDER BY ... LIMIT и как проверить по плану запроса, что отдельной сортировки нет?",
+    "mode": "agent",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "## Почему B-tree ускоряет ORDER BY ... LIMIT\n\nB-tree — единственный тип индекса в PostgreSQL, способный выдавать строки в отсортированном порядке. Это даёт ключевое преимущество при сочетании `ORDER BY` с `LIMIT n`:\n\n- **Явная сортировка** (explicit sort) должна обработать **все** данные, чтобы определить первые n строк.\n- **B-tree-индекс**, соответствующий порядку `ORDER BY`, позволяет получить первые n строк **напрямую**, без сканирования остальной части данных.\n\nТаким образом, при `LIMIT` индекс выигрывает даже тогда, когда без него явная сортировка была бы быстрее (например, при сканировании большой доли таблицы).\n\n## Как проверить по плану запроса, что отдельной сортировки нет\n\nИспользуйте `EXPLAIN` (или `EXPLAIN ANALYZE`). В плане запроса:\n\n- **Если отдельная сортировка есть** — в плане присутствует узел `Sort` с указанием `Sort Key`. Пример из документации:\n\n```sql\nEXPLAIN SELECT * FROM tenk1 ORDER BY unique1;\n\n                            QUERY PLAN\n-------------------------------------------------------------------\n Sort  (cost=1109.39..1134.39 rows=10000 width=244)\n   Sort Key: unique1\n   ->  Seq Scan on tenk1  (cost=0.00..445.00 rows=10000 width=244)\n```\n\n- **Если отдельной сортировки нет** — узла `Sort` в плане **отсутствует**. Вместо него вы увидите `Index Scan` (или `Index Only Scan`), который неявно обеспечивает требуемый порядок. В документации подчёркивается, что при совпадении `ORDER BY` с порядком индекса «дополнительный шаг сортировки не нужен» (no extra sorting step is needed).\n\n**Практический критерий:** если в выводе `EXPLAIN` нет строки `Sort` — порядок обеспечивается самим индексом, и при наличии `LIMIT` планировщик остановит сканирование после получения нужного числа строк.",
+    "missing_info": "Фрагмент [id=d8fc5a3a52b4bc99] обрывается на фразе «If a part of the plan guarantees an ordering on a prefix of…», поэтому не удалось включить полное описание того, как планировщик определяет, что часть плана уже гарантирует порядок (например, для составных ORDER BY). Также нет конкретного примера плана, где ORDER BY + LIMIT реализован через Index Scan без Sort.",
+    "source_ids": [
+      "6b7064275fdf8c19",
+      "d8fc5a3a52b4bc99",
+      "e3bbe354feccc2b7"
+    ],
+    "sources": [
+      {
+        "id": "6b7064275fdf8c19",
+        "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING",
+        "rel_path": "docs/indexes/indexes-ordering.md",
+        "line_start": 3,
+        "line_end": 23,
+        "title": "11.4. Indexes and ORDER BY"
+      },
+      {
+        "id": "d8fc5a3a52b4bc99",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 124,
+        "line_end": 139,
+        "title": "14.1. Using EXPLAIN"
+      },
+      {
+        "id": "e3bbe354feccc2b7",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE",
+        "rel_path": "docs/indexes/indexes-types.md",
+        "line_start": 18,
+        "line_end": 32,
+        "title": "11.2. Index Types"
+      }
+    ],
+    "retrieved_ids": [
+      "6b7064275fdf8c19",
+      "e3bbe354feccc2b7",
+      "d8fc5a3a52b4bc99",
+      "6a7fec3164930a6f",
+      "67afb1aeb9ad7a30",
+      "d59a9962bd450e3b",
+      "17012b0def256e46",
+      "0ad7248e3afa34f5",
+      "d177a91b0dfb5d10",
+      "a62e11d28689a7d9",
+      "f231d7b9a0901203",
+      "5f041bc50c14fc46",
+      "0cf9a9e6613f4ab5"
+    ],
+    "context_ids": [
+      "6b7064275fdf8c19",
+      "e3bbe354feccc2b7",
+      "d8fc5a3a52b4bc99"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 38.34,
+    "llm_calls": 5,
+    "tool_calls": {
+      "search_docs": 1,
+      "search_fulltext": 1,
+      "read_file": 3
+    },
+    "stop_reason": "model_finished",
+    "error_stage": "",
+    "error": ""
+  }
+}

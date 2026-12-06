@@ -1,194 +1,194 @@
 [
   {
     "question_id": "q01",
-    "mode": "baseline",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
+    "mode": "agent",
+    "grade": "partial",
+    "citations_support_all_facts": false,
     "correct_insufficient": null,
-    "notes": ""
+    "notes": "Косвенный вывод из indexes-unique (only B-tree can be declared unique); прямое утверждение про default BY DEFAULT не приведено, модель это признала"
   },
   {
     "question_id": "q01",
-    "mode": "agent",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
-  },
-  {
-    "question_id": "q02",
     "mode": "baseline",
-    "grade": "unreviewed",
+    "grade": "incorrect",
     "citations_support_all_facts": null,
     "correct_insufficient": null,
-    "notes": ""
+    "notes": "Отказ, хотя факт (B-tree по умолчанию, indexes-types.md L11) есть в корпусе: нужный фрагмент не вошёл в top-6/бюджет контекста"
   },
   {
     "question_id": "q02",
     "mode": "agent",
-    "grade": "unreviewed",
+    "grade": "full",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Оба факта: инвертированный индекс для значений с несколькими компонентами (массивы) + отдельная запись на компонент; операторы <@ @> = && и GIN без index-only scans подтверждены cited-диапазонами"
+  },
+  {
+    "question_id": "q02",
+    "mode": "baseline",
+    "grade": "incorrect",
     "citations_support_all_facts": null,
     "correct_insufficient": null,
-    "notes": ""
+    "notes": "Отказ, хотя GIN-секция (indexes-types L75-87) полностью отвечает на вопрос; фрагмент не вошёл в контекст"
+  },
+  {
+    "question_id": "q03",
+    "mode": "agent",
+    "grade": "full",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Факты в cited L88-97; уточнение про большие таблицы не в документации, но ожидаемые факты закрыты"
   },
   {
     "question_id": "q03",
     "mode": "baseline",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
+    "grade": "full",
+    "citations_support_all_facts": true,
     "correct_insufficient": null,
-    "notes": ""
-  },
-  {
-    "question_id": "q03",
-    "mode": "agent",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
-  },
-  {
-    "question_id": "q04",
-    "mode": "baseline",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
+    "notes": "Оба факта (summaries по диапазонам физических блоков; корреляция с физическим порядком) в cited indexes-types L88-97"
   },
   {
     "question_id": "q04",
     "mode": "agent",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
+    "grade": "full",
+    "citations_support_all_facts": true,
     "correct_insufficient": null,
-    "notes": ""
+    "notes": "Все 3 факта включая visibility map и INCLUDE (covering); все cited-диапазоны indexes-index-only-scans подтверждают"
+  },
+  {
+    "question_id": "q04",
+    "mode": "baseline",
+    "grade": "partial",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Факты 1-2 есть; факт 3 (visibility map) сам помечен в missing_info; cited L9 подтверждает GiST/SP-GiST/GIN, B-tree - вне диапазона"
+  },
+  {
+    "question_id": "q05",
+    "mode": "agent",
+    "grade": "full",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Оба факта: инвертированный индекс + отдельная запись для каждого компонента, cited L75-87"
   },
   {
     "question_id": "q05",
     "mode": "baseline",
-    "grade": "unreviewed",
+    "grade": "incorrect",
     "citations_support_all_facts": null,
     "correct_insufficient": null,
-    "notes": ""
-  },
-  {
-    "question_id": "q05",
-    "mode": "agent",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
-  },
-  {
-    "question_id": "q06",
-    "mode": "baseline",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
+    "notes": "Отказ, хотя механизм GIN (отдельная запись на компонент) описан в indexes-types L77"
   },
   {
     "question_id": "q06",
     "mode": "agent",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
+    "grade": "partial",
+    "citations_support_all_facts": false,
     "correct_insufficient": null,
-    "notes": ""
+    "notes": "Правило leftmost prefix не приведено (модель его ищет, но не читает multicolumn.md); cited-диапазоны не содержат главного факта"
+  },
+  {
+    "question_id": "q06",
+    "mode": "baseline",
+    "grade": "incorrect",
+    "citations_support_all_facts": false,
+    "correct_insufficient": null,
+    "notes": "Главный факт (leftmost prefix) есть в корпусе: indexes-multicolumn L32; модель дала лишь косвенные сведения и сама признала отсутствие прямого правила"
+  },
+  {
+    "question_id": "q07",
+    "mode": "agent",
+    "grade": "full",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Оба факта: implicit ordering через B-tree + отсутствие узла Sort в плане; пример Sort Key из cited using-explain L124-139"
   },
   {
     "question_id": "q07",
     "mode": "baseline",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
+    "grade": "full",
+    "citations_support_all_facts": true,
     "correct_insufficient": null,
-    "notes": ""
-  },
-  {
-    "question_id": "q07",
-    "mode": "agent",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
-  },
-  {
-    "question_id": "q08",
-    "mode": "baseline",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
+    "notes": "Сортированный порядок B-tree + явная цитата про ORDER BY ... LIMIT без сканирования остатка; cited using-explain L124-139 показывает план Index Scan без Sort"
   },
   {
     "question_id": "q08",
     "mode": "agent",
-    "grade": "unreviewed",
+    "grade": "partial",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Механизм bitmap (строит карту, AND/OR, физический порядок) верен и в cited L3-11; но узлы BitmapAnd/BitmapOr/Bitmap Heap Scan названы только как отсутствующие в фрагментах - факт о node names не закрыт"
+  },
+  {
+    "question_id": "q08",
+    "mode": "baseline",
+    "grade": "incorrect",
     "citations_support_all_facts": null,
     "correct_insufficient": null,
-    "notes": ""
+    "notes": "Отказ, хотя 11.5 (bitmap AND/OR, физический порядок, примеры) в корпусе; контекст включил только заголовок"
+  },
+  {
+    "question_id": "q09",
+    "mode": "agent",
+    "grade": "partial",
+    "citations_support_all_facts": false,
+    "correct_insufficient": null,
+    "notes": "Index Scan + ANALYZE (actual time/rows/loops, Planning/Execution Time) верны; но утверждение про Bitmap Index Scan в UPDATE/DELETE не подтверждается cited L521-531 (там bitmap scan без явного имени узла)"
   },
   {
     "question_id": "q09",
     "mode": "baseline",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
+    "grade": "partial",
+    "citations_support_all_facts": true,
     "correct_insufficient": null,
-    "notes": ""
-  },
-  {
-    "question_id": "q09",
-    "mode": "agent",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
-  },
-  {
-    "question_id": "q10",
-    "mode": "baseline",
-    "grade": "unreviewed",
-    "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
+    "notes": "Index Scan + Bitmap Index Scan + ANALYZE (actual time, rows, loops) верны и подтверждены cited; Index Only Scan названа в missing_info"
   },
   {
     "question_id": "q10",
     "mode": "agent",
-    "grade": "unreviewed",
+    "grade": "full",
     "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
+    "correct_insufficient": true,
+    "notes": "Корректный отказ: корпус не содержит методов оценки под параллельной нагрузкой"
   },
   {
-    "question_id": "q11",
+    "question_id": "q10",
     "mode": "baseline",
-    "grade": "unreviewed",
+    "grade": "full",
     "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
+    "correct_insufficient": true,
+    "notes": "Корректный отказ: нагрузка 100 пользователей не описана в корпусе; модель привела релевантное уточнение про одиночные примеры EXPLAIN ANALYZE"
   },
   {
     "question_id": "q11",
     "mode": "agent",
-    "grade": "unreviewed",
+    "grade": "full",
     "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
+    "correct_insufficient": true,
+    "notes": "Корректный отказ после 8 попыток поиска (page size/row size в корпусе отсутствуют)"
   },
   {
-    "question_id": "q12",
+    "question_id": "q11",
     "mode": "baseline",
-    "grade": "unreviewed",
+    "grade": "full",
     "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
+    "correct_insufficient": true,
+    "notes": "Корректный отказ: расчёт размера таблицы на диске вне корпуса"
   },
   {
     "question_id": "q12",
     "mode": "agent",
-    "grade": "unreviewed",
+    "grade": "full",
     "citations_support_all_facts": null,
-    "correct_insufficient": null,
-    "notes": ""
+    "correct_insufficient": true,
+    "notes": "Корректный отказ: sizing/benchmarking вне корпуса"
+  },
+  {
+    "question_id": "q12",
+    "mode": "baseline",
+    "grade": "full",
+    "citations_support_all_facts": null,
+    "correct_insufficient": true,
+    "notes": "Корректный отказ: sizing/SLA-рекомендации вне корпуса"
   }
 ]

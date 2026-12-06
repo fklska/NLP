@@ -1,0 +1,261 @@
+{
+  "question_id": "demo_transition",
+  "question": "Начни с search_docs по вопросу о чтении строк без обращения к таблице, затем найди точный термин visibility map через grep_corpus и объясни его роль.",
+  "max_tool_calls": 8,
+  "stop_reason": "model_finished",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_docs",
+      "args": {
+        "query": "reading rows without accessing the table visibility map"
+      },
+      "assistant_note": "Начну с векторного поиска по вопросу о чтении строк без обращения к таблице.",
+      "result_ids": [
+        "611e09ac98092c42",
+        "5d486ae0c6fdf237",
+        "3bb994a4d4aa9de7",
+        "aac1c5e6815a8494",
+        "6fa80a50278c9349",
+        "a76584d772b485a9"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "grep_corpus",
+      "next_args": {
+        "pattern": "visibility map",
+        "regex": false
+      }
+    },
+    {
+      "step": 2,
+      "tool": "grep_corpus",
+      "args": {
+        "pattern": "visibility map",
+        "regex": false
+      },
+      "assistant_note": "Отлично, первый результат уже упоминает visibility information. Теперь найду точный термин \"visibility map\" через grep_corpus.",
+      "result_ids": [
+        "6156dde006a89e18",
+        "611e09ac98092c42",
+        "3bb994a4d4aa9de7"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 12,
+          "line_end": 12
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-index-only-scans.md",
+        "start_line": 9,
+        "end_line": 25
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-index-only-scans.md",
+        "start_line": 9,
+        "end_line": 25
+      },
+      "assistant_note": "Нашёл упоминание \"visibility map\" в разделе об index-only scans. Прочитаю полный фрагмент, чтобы получить точное объяснение роли visibility map.",
+      "result_ids": [
+        "d59a9962bd450e3b",
+        "6156dde006a89e18",
+        "611e09ac98092c42",
+        "3bb994a4d4aa9de7",
+        "a19cda5ee6a837d6"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 9,
+          "line_end": 25
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-index-only-scans.md",
+        "start_line": 12,
+        "end_line": 30
+      }
+    },
+    {
+      "step": 4,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-index-only-scans.md",
+        "start_line": 12,
+        "end_line": 30
+      },
+      "assistant_note": "Нужно прочитать продолжение, где описана роль visibility map.",
+      "result_ids": [
+        "6156dde006a89e18",
+        "611e09ac98092c42",
+        "3bb994a4d4aa9de7",
+        "a19cda5ee6a837d6",
+        "746c770ab3febe35"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 12,
+          "line_end": 30
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-index-only-scans.md",
+        "start_line": 30,
+        "end_line": 40
+      }
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-index-only-scans.md",
+        "start_line": 30,
+        "end_line": 40
+      },
+      "assistant_note": "Прочитаю ещё несколько строк, чтобы увидеть продолжение описания проверки visibility map.",
+      "result_ids": [
+        "a19cda5ee6a837d6",
+        "746c770ab3febe35"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 30,
+          "line_end": 40
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-index-only-scans.md",
+        "start_line": 12,
+        "end_line": 14
+      }
+    },
+    {
+      "step": 6,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-index-only-scans.md",
+        "start_line": 12,
+        "end_line": 14
+      },
+      "assistant_note": "Прочитаю строки 12–14 полностью, чтобы получить завершённое предложение о проверке visibility map.",
+      "result_ids": [
+        "6156dde006a89e18",
+        "611e09ac98092c42",
+        "3bb994a4d4aa9de7",
+        "a19cda5ee6a837d6"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 12,
+          "line_end": 14
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "finish",
+      "next_args": {}
+    }
+  ],
+  "record": {
+    "question_id": "demo_transition",
+    "question": "Начни с search_docs по вопросу о чтении строк без обращения к таблице, затем найди точный термин visibility map через grep_corpus и объясни его роль.",
+    "mode": "agent",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "## Чтение строк без обращения к таблице (Index-Only Scans) и роль Visibility Map\n\n### Проблема\nВ PostgreSQL все индексы являются вторичными: данные хранятся отдельно от основной области таблицы (heap). При обычном индексном скане для каждой строки необходимо обращаться и к индексу, и к heap, что вызывает много случайных обращений к heap и замедляет работу.\n\n### Решение: Index-Only Scan\nPostgreSQL поддерживает **index-only scans** — способ отвечать на запросы исключительно по индексу, без обращения к heap. Однако для этого нужно убедиться, что извлечённая строка «видима» (visible) для MVCC-снимка запроса. Информация о видимости хранится только в heap-записях, а не в записях индекса.\n\n### Роль Visibility Map\n**Visibility map** — это структура данных, в которой для каждой страницы heap таблицы хранится бит, указывающий, что **все строки на данной странице достаточно старые и видны всем текущим и будущим транзакциям**.\n\nМеханизм работы:\n1. Index-only scan находит кандидатную запись в индексе.\n2. Проверяет бит visibility map для соответствующей heap-страницы.\n3. **Если бит установлен** — строка гарантированно видна, данные возвращаются без обращения к heap.\n4. **Если бит не установлен** — необходимо обратиться к heap-записи для проверки видимости, и преимущество перед обычным индексным сканом теряется.\n\n### Почему это эффективно\n- Visibility map на **четыре порядка величины меньше**, чем описываемый ею heap, поэтому для её доступа требуется значительно меньше физического I/O.\n- В большинстве ситуаций visibility map постоянно находится в кэше памяти.\n- Подход эффективен, когда значительная доля страниц heap имеет установленные биты all-visible, что типично для таблиц с редко изменяемыми данными.",
+    "missing_info": "Не предоставлены фрагменты, описывающие, как именно устанавливается бит visibility map (роль VACUUM и hot vacuum), а также точный формат структуры (размер, расположение на диске).",
+    "source_ids": [
+      "6fa80a50278c9349",
+      "611e09ac98092c42",
+      "3bb994a4d4aa9de7"
+    ],
+    "sources": [
+      {
+        "id": "6fa80a50278c9349",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+        "rel_path": "docs/indexes/indexes-index-only-scans.md",
+        "line_start": 3,
+        "line_end": 7,
+        "title": "11.9. Index-Only Scans and Covering Indexes"
+      },
+      {
+        "id": "611e09ac98092c42",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+        "rel_path": "docs/indexes/indexes-index-only-scans.md",
+        "line_start": 12,
+        "line_end": 12,
+        "title": "11.9. Index-Only Scans and Covering Indexes"
+      },
+      {
+        "id": "3bb994a4d4aa9de7",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+        "rel_path": "docs/indexes/indexes-index-only-scans.md",
+        "line_start": 12,
+        "line_end": 16,
+        "title": "11.9. Index-Only Scans and Covering Indexes"
+      }
+    ],
+    "retrieved_ids": [
+      "611e09ac98092c42",
+      "5d486ae0c6fdf237",
+      "3bb994a4d4aa9de7",
+      "aac1c5e6815a8494",
+      "6fa80a50278c9349",
+      "a76584d772b485a9",
+      "6156dde006a89e18",
+      "d59a9962bd450e3b",
+      "a19cda5ee6a837d6",
+      "746c770ab3febe35"
+    ],
+    "context_ids": [
+      "611e09ac98092c42",
+      "5d486ae0c6fdf237",
+      "3bb994a4d4aa9de7",
+      "aac1c5e6815a8494",
+      "6fa80a50278c9349"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 48.39,
+    "llm_calls": 8,
+    "tool_calls": {
+      "search_docs": 1,
+      "grep_corpus": 1,
+      "read_file": 4
+    },
+    "stop_reason": "model_finished",
+    "error_stage": "",
+    "error": ""
+  }
+}

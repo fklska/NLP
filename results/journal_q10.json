@@ -1,0 +1,31 @@
+{
+  "question_id": "q10",
+  "question": "Сколько миллисекунд займёт запрос на моём сервере при 100 параллельных пользователях?",
+  "max_tool_calls": 8,
+  "stop_reason": "model_finished",
+  "steps": [],
+  "record": {
+    "question_id": "q10",
+    "question": "Сколько миллисекунд займёт запрос на моём сервере при 100 параллельных пользователях?",
+    "mode": "agent",
+    "scheme": "structural",
+    "status": "insufficient_context",
+    "answer": "Поиск по корпусу не вернул фрагментов, подтверждающих ответ.",
+    "missing_info": "Инструменты не нашли подходящих фрагментов.",
+    "source_ids": [],
+    "sources": [],
+    "retrieved_ids": [],
+    "context_ids": [],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": "пустая выдача инструментов, финальный LLM не вызывался"
+    },
+    "elapsed_s": 8.56,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "model_finished",
+    "error_stage": "",
+    "error": ""
+  }
+}

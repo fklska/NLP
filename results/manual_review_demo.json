@@ -1,0 +1,130 @@
+[
+  {
+    "question_id": "demo_fulltext",
+    "mode": "agent",
+    "grade": "full",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Факт закрыт: EXPLAIN ANALYZE показывает actual time и rows (cited L363-379: true row counts and true run time)"
+  },
+  {
+    "question_id": "demo_grep",
+    "mode": "agent",
+    "grade": "full",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Факт закрыт цитатой: EXPLAIN actually executes the query + true row counts/cumulative run time; строка найдена grep"
+  },
+  {
+    "question_id": "demo_list_read",
+    "mode": "agent",
+    "grade": "full",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Факт закрыт: по умолчанию B-tree, cited indexes-types L3-17 (маршрут list_dir -> read_file)"
+  },
+  {
+    "question_id": "demo_transition",
+    "mode": "agent",
+    "grade": "full",
+    "citations_support_all_facts": true,
+    "correct_insufficient": null,
+    "notes": "Факт закрыт: бит visibility map = все строки страницы видны всем текущим и будущим транзакциям; переход search_docs -> grep -> read_file"
+  },
+  {
+    "question_id": "q01",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q02",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q03",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q04",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q05",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q06",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q07",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q08",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q09",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q10",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q11",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  },
+  {
+    "question_id": "q12",
+    "mode": "agent",
+    "grade": "unreviewed",
+    "citations_support_all_facts": null,
+    "correct_insufficient": null,
+    "notes": ""
+  }
+]

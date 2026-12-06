@@ -2,95 +2,95 @@
   "files": {
     "docs/indexes/indexes-bitmap-scans.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html",
-      "fetched_at": "2026-12-05T13:42:48+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "title": "11.5. Combining Multiple Indexes",
       "raw_file": "indexes-bitmap-scans.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-collations.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-collations.html",
-      "fetched_at": "2026-12-05T13:42:53+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "title": "11.11. Indexes and Collations",
       "raw_file": "indexes-collations.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-examine.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-examine.html",
-      "fetched_at": "2026-12-05T13:42:54+00:00",
+      "fetched_at": "2026-12-06T11:02:24+00:00",
       "title": "11.12. Examining Index Usage",
       "raw_file": "indexes-examine.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-expressional.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-expressional.html",
-      "fetched_at": "2026-12-05T13:42:49+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "title": "11.7. Indexes on Expressions",
       "raw_file": "indexes-expressional.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-index-only-scans.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html",
-      "fetched_at": "2026-12-05T13:42:51+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "title": "11.9. Index-Only Scans and Covering Indexes",
       "raw_file": "indexes-index-only-scans.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-intro.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-intro.html",
-      "fetched_at": "2026-12-05T13:42:46+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "title": "11.1. Introduction",
       "raw_file": "indexes-intro.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-multicolumn.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html",
-      "fetched_at": "2026-12-05T13:42:47+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "title": "11.3. Multicolumn Indexes",
       "raw_file": "indexes-multicolumn.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-opclass.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-opclass.html",
-      "fetched_at": "2026-12-05T13:42:52+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "title": "11.10. Operator Classes and Operator Families",
       "raw_file": "indexes-opclass.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-ordering.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-ordering.html",
-      "fetched_at": "2026-12-05T13:42:47+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "title": "11.4. Indexes and ORDER BY",
       "raw_file": "indexes-ordering.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-partial.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-partial.html",
-      "fetched_at": "2026-12-05T13:42:50+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "title": "11.8. Partial Indexes",
       "raw_file": "indexes-partial.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-types.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-types.html",
-      "fetched_at": "2026-12-05T13:42:46+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "title": "11.2. Index Types",
       "raw_file": "indexes-types.html",
       "source_type": "docs"
     },
     "docs/indexes/indexes-unique.md": {
       "source_url": "https://www.postgresql.org/docs/17/indexes-unique.html",
-      "fetched_at": "2026-12-05T13:42:49+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "title": "11.6. Unique Indexes",
       "raw_file": "indexes-unique.html",
       "source_type": "docs"
     },
     "docs/query-plans/using-explain.md": {
       "source_url": "https://www.postgresql.org/docs/17/using-explain.html",
-      "fetched_at": "2026-12-05T13:42:55+00:00",
+      "fetched_at": "2026-12-06T11:02:24+00:00",
       "title": "14.1. Using EXPLAIN",
       "raw_file": "using-explain.html",
       "source_type": "docs"
     }
   },
-  "generated_at": "2026-12-05T21:48:47+08:00"
+  "generated_at": "2026-12-06T14:14:26+03:00"
 }

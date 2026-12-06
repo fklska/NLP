@@ -18,7 +18,8 @@ def build(db: Path, chunks: list[Chunk]) -> None:
     db.parent.mkdir(parents=True, exist_ok=True)
     if db.exists():
         db.unlink()
-    with sqlite3.connect(db) as con:
+    con = sqlite3.connect(db)
+    try:
         con.executescript(
             """
             CREATE TABLE chunks(id TEXT, scheme TEXT, rel_path TEXT, line_start INTEGER, line_end INTEGER, heading TEXT, text TEXT, url TEXT, title TEXT, source_type TEXT);
@@ -33,6 +34,9 @@ def build(db: Path, chunks: list[Chunk]) -> None:
             ],
         )
         con.execute("INSERT INTO chunks_fts(rowid, text) SELECT rowid, text FROM chunks")
+        con.commit()
+    finally:
+        con.close()
 
 
 def _match_query(query: str) -> str:
@@ -46,7 +50,8 @@ def search(settings: Settings, query: str, k: int, scheme: str) -> list[Retrieve
     match = _match_query(query)
     if not match:
         return []
-    with sqlite3.connect(db_path(settings)) as con:
+    con = sqlite3.connect(db_path(settings))
+    try:
         rows = con.execute(
             """
             SELECT c.id, c.rel_path, c.line_start, c.line_end, c.heading, c.text, c.url, c.title, c.source_type, -bm25(chunks_fts) AS score
@@ -56,6 +61,8 @@ def search(settings: Settings, query: str, k: int, scheme: str) -> list[Retrieve
             """,
             (match, scheme, k),
         ).fetchall()
+    finally:
+        con.close()
     return [
         RetrievedChunk(
             id=row[0],

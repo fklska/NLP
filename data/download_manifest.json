@@ -2,67 +2,67 @@
   "files": {
     "indexes-intro.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-intro.html",
-      "fetched_at": "2026-12-05T13:42:46+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "bytes": 18569
     },
     "indexes-types.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-types.html",
-      "fetched_at": "2026-12-05T13:42:46+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "bytes": 26164
     },
     "indexes-multicolumn.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html",
-      "fetched_at": "2026-12-05T13:42:47+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "bytes": 18968
     },
     "indexes-ordering.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-ordering.html",
-      "fetched_at": "2026-12-05T13:42:47+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "bytes": 17219
     },
     "indexes-bitmap-scans.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html",
-      "fetched_at": "2026-12-05T13:42:48+00:00",
+      "fetched_at": "2026-12-06T11:02:22+00:00",
       "bytes": 17977
     },
     "indexes-unique.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-unique.html",
-      "fetched_at": "2026-12-05T13:42:49+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "bytes": 15567
     },
     "indexes-expressional.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-expressional.html",
-      "fetched_at": "2026-12-05T13:42:49+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "bytes": 16463
     },
     "indexes-partial.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-partial.html",
-      "fetched_at": "2026-12-05T13:42:50+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "bytes": 26427
     },
     "indexes-index-only-scans.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html",
-      "fetched_at": "2026-12-05T13:42:51+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "bytes": 24550
     },
     "indexes-opclass.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-opclass.html",
-      "fetched_at": "2026-12-05T13:42:52+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "bytes": 20903
     },
     "indexes-collations.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-collations.html",
-      "fetched_at": "2026-12-05T13:42:53+00:00",
+      "fetched_at": "2026-12-06T11:02:23+00:00",
       "bytes": 13886
     },
     "indexes-examine.html": {
       "url": "https://www.postgresql.org/docs/17/indexes-examine.html",
-      "fetched_at": "2026-12-05T13:42:54+00:00",
+      "fetched_at": "2026-12-06T11:02:24+00:00",
       "bytes": 19614
     },
     "using-explain.html": {
       "url": "https://www.postgresql.org/docs/17/using-explain.html",
-      "fetched_at": "2026-12-05T13:42:55+00:00",
+      "fetched_at": "2026-12-06T11:02:24+00:00",
       "bytes": 63255
     }
   }

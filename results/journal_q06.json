@@ -1,0 +1,306 @@
+{
+  "question_id": "q06",
+  "question": "Когда один многоколоночный B-tree эффективен для запросов с несколькими условиями и как порядок колонок влияет на его использование?",
+  "max_tool_calls": 8,
+  "stop_reason": "model_finished",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_docs",
+      "args": {
+        "query": "multi-column B-tree index multiple conditions column order effectiveness"
+      },
+      "assistant_note": "",
+      "result_ids": [
+        "e3bbe354feccc2b7",
+        "6b7064275fdf8c19",
+        "f231d7b9a0901203",
+        "307b9d6648687d23",
+        "fb15738c1125e331",
+        "67afb1aeb9ad7a30"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "search_fulltext",
+      "next_args": {
+        "query": "multi-column index column order leftmost prefix"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_fulltext",
+      "args": {
+        "query": "multi-column index column order leftmost prefix"
+      },
+      "assistant_note": "",
+      "result_ids": [
+        "d8fc5a3a52b4bc99",
+        "fc6054f964fe3400",
+        "17012b0def256e46",
+        "6a7fec3164930a6f",
+        "6b7064275fdf8c19",
+        "f60ae65f5d37a14f"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "grep_corpus",
+      "next_args": {
+        "pattern": "11.3",
+        "path": "docs/indexes"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "grep_corpus",
+      "args": {
+        "pattern": "11.3",
+        "path": "docs/indexes"
+      },
+      "assistant_note": "Нашёл отсылку к разделу 11.3 о многоколоночных индексах. Прочитаю его.",
+      "result_ids": [
+        "fb15738c1125e331",
+        "38d2e63e37cd1d11",
+        "fc6054f964fe3400",
+        "3548c6a494d861fb",
+        "48e2de440570e432",
+        "f60ae65f5d37a14f",
+        "6b646fc4d37fdad8",
+        "04e93d55e3a142ae",
+        "a867c033b2ad4328",
+        "144be2eafd8a1d36"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-bitmap-scans.md",
+          "line_start": 11,
+          "line_end": 11
+        },
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 50,
+          "line_end": 50
+        },
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 70,
+          "line_end": 70
+        },
+        {
+          "rel_path": "docs/indexes/indexes-multicolumn.md",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "rel_path": "docs/indexes/indexes-multicolumn.md",
+          "line_start": 3,
+          "line_end": 3
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 92,
+          "line_end": 92
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 94,
+          "line_end": 94
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 137,
+          "line_end": 137
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "list_dir",
+      "next_args": {
+        "path": "docs/indexes"
+      }
+    },
+    {
+      "step": 4,
+      "tool": "list_dir",
+      "args": {
+        "path": "docs/indexes"
+      },
+      "assistant_note": "Нашёл отсылку к разделу 11.3 о многоколоночных индексах. Прочитаю его.",
+      "result_ids": [],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-multicolumn.md"
+      }
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-multicolumn.md"
+      },
+      "assistant_note": "Нашёл файл `indexes-multicolumn.md` (раздел 11.3). Прочитаю его.",
+      "result_ids": [
+        "48e2de440570e432",
+        "f60ae65f5d37a14f"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-multicolumn.md",
+          "line_start": 1,
+          "line_end": 42
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-multicolumn.md",
+        "start_line": 42,
+        "end_line": 120
+      }
+    },
+    {
+      "step": 6,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-multicolumn.md",
+        "start_line": 42,
+        "end_line": 120
+      },
+      "assistant_note": "Файл обрезан на 42-й строке. Прочитаю остаток.",
+      "result_ids": [
+        "f60ae65f5d37a14f"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-multicolumn.md",
+          "line_start": 42,
+          "line_end": 42
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-bitmap-scans.md"
+      }
+    },
+    {
+      "step": 7,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-bitmap-scans.md"
+      },
+      "assistant_note": "Прочитаю раздел 11.5 о комбинировании индексов — там описано правило «левый префикс», ключевое для влияния порядка колонок.",
+      "result_ids": [
+        "35c4a7ab97a34565",
+        "fb15738c1125e331"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-bitmap-scans.md",
+          "line_start": 1,
+          "line_end": 11
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "finish",
+      "next_args": {}
+    }
+  ],
+  "record": {
+    "question_id": "q06",
+    "question": "Когда один многоколоночный B-tree эффективен для запросов с несколькими условиями и как порядок колонок влияет на его использование?",
+    "mode": "agent",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "На основе предоставленных фрагментов можно выделить следующее:\n\n**Что поддерживает B-tree:**\nB-tree-индекс может использоваться для условий с операторами сравнения `<`, `<=`, `=`, `>=`, `>`, а также для конструкций BETWEEN, IN, IS NULL / IS NOT NULL. Также поддерживаются LIKE и ~, если паттерн закреплён в начале строки.\n\n**Влияние порядка колонок (косвенно):**\nИз примера с EXPLAIN видно, что если индекс создан только на колонке `unique1`, то условие по другой колонке (`stringu1`) **не может быть применено как индексное условие** — оно применяется как фильтр уже к извлечённым строкам. Это подтверждает, что порядок и состав колонок в индексе определяют, какие условия могут быть удовлетворены самим индексом.\n\n**Многоколоночные индексы и ORDER BY:**\nДля двухколоночного индекса `(x, y)` прямое сканирование удовлетворяет `ORDER BY x, y`, а обратное — `ORDER BY x DESC, y DESC`. Если нужен `ORDER BY x ASC, y DESC`, обычный индекс не поможет — нужно явно определить индекс как `(x ASC, y DESC)`.\n\n**Чего не хватает:**\nВ предоставленных фрагментах **отсутствует прямое объяснение принципа «leftmost prefix»** для условий WHERE: почему индекс на `(a, b, c)` эффективен для условий по `a`, по `a AND b`, по `a AND b AND c`, но не для условий только по `b AND c` (без `a`). Также не описано, как диапазонное условие на первой колонке влияет на возможность использования последующих колонок в индексе.",
+    "missing_info": "Прямое описание принципа leftmost prefix для многоколоночных B-tree индексов в контексте WHERE-условий: почему индекс на (a, b, c) не может быть эффективно использован для условия только по b или c, и как диапазонное условие на первой колонке ограничивает использование последующих колонок.",
+    "source_ids": [
+      "e3bbe354feccc2b7",
+      "6b7064275fdf8c19",
+      "f231d7b9a0901203"
+    ],
+    "sources": [
+      {
+        "id": "e3bbe354feccc2b7",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE",
+        "rel_path": "docs/indexes/indexes-types.md",
+        "line_start": 18,
+        "line_end": 32,
+        "title": "11.2. Index Types"
+      },
+      {
+        "id": "6b7064275fdf8c19",
+        "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING",
+        "rel_path": "docs/indexes/indexes-ordering.md",
+        "line_start": 3,
+        "line_end": 23,
+        "title": "11.4. Indexes and ORDER BY"
+      },
+      {
+        "id": "f231d7b9a0901203",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 110,
+        "line_end": 124,
+        "title": "14.1. Using EXPLAIN"
+      }
+    ],
+    "retrieved_ids": [
+      "e3bbe354feccc2b7",
+      "6b7064275fdf8c19",
+      "f231d7b9a0901203",
+      "307b9d6648687d23",
+      "fb15738c1125e331",
+      "67afb1aeb9ad7a30",
+      "d8fc5a3a52b4bc99",
+      "fc6054f964fe3400",
+      "17012b0def256e46",
+      "6a7fec3164930a6f",
+      "f60ae65f5d37a14f",
+      "38d2e63e37cd1d11",
+      "3548c6a494d861fb",
+      "48e2de440570e432",
+      "6b646fc4d37fdad8",
+      "04e93d55e3a142ae",
+      "a867c033b2ad4328",
+      "144be2eafd8a1d36",
+      "35c4a7ab97a34565"
+    ],
+    "context_ids": [
+      "e3bbe354feccc2b7",
+      "6b7064275fdf8c19",
+      "f231d7b9a0901203"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 38.71,
+    "llm_calls": 7,
+    "tool_calls": {
+      "search_docs": 1,
+      "search_fulltext": 1,
+      "grep_corpus": 1,
+      "list_dir": 1,
+      "read_file": 3
+    },
+    "stop_reason": "model_finished",
+    "error_stage": "",
+    "error": ""
+  }
+}

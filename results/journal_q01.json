@@ -1,0 +1,347 @@
+{
+  "question_id": "q01",
+  "question": "Какой тип индекса PostgreSQL создаёт по умолчанию, если не указан USING?",
+  "max_tool_calls": 8,
+  "stop_reason": "model_finished",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_docs",
+      "args": {
+        "query": "default index type when USING is not specified CREATE INDEX"
+      },
+      "assistant_note": "Проверю в документации, какой тип индекса используется по умолчанию при создании индекса без указания `USING`.",
+      "result_ids": [
+        "307b9d6648687d23",
+        "6a7fec3164930a6f",
+        "56274d2428d5616d",
+        "d177a91b0dfb5d10",
+        "88e4cdd7f0f84512",
+        "ad4b12a618849520"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "search_fulltext",
+      "next_args": {
+        "query": "CREATE INDEX default btree USING index method"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_fulltext",
+      "args": {
+        "query": "CREATE INDEX default btree USING index method"
+      },
+      "assistant_note": "Результат не дал прямого ответа. Поищу в справочнике по синтаксису `CREATE INDEX`.",
+      "result_ids": [
+        "ad4b12a618849520",
+        "d177a91b0dfb5d10",
+        "e3bbe354feccc2b7",
+        "fc6054f964fe3400",
+        "66234594b3b58823",
+        "a76584d772b485a9"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "grep_corpus",
+      "next_args": {
+        "pattern": "default.*btree|btree.*default|default index method",
+        "regex": true
+      }
+    },
+    {
+      "step": 3,
+      "tool": "grep_corpus",
+      "args": {
+        "pattern": "default.*btree|btree.*default|default index method",
+        "regex": true
+      },
+      "assistant_note": "Посмотрю справочную страницу `CREATE INDEX`, где описан синтаксис и значение по умолчанию.",
+      "result_ids": [],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "grep_corpus",
+      "next_args": {
+        "pattern": "USING",
+        "path": "docs/sql"
+      }
+    },
+    {
+      "step": 4,
+      "tool": "grep_corpus",
+      "args": {
+        "pattern": "USING",
+        "path": "docs/sql"
+      },
+      "assistant_note": "Попробую найти справочную страницу `CREATE INDEX` и прочитать её.",
+      "result_ids": [],
+      "locations": [],
+      "ok": false,
+      "error": "путь не найден или вне корпуса",
+      "truncated": false,
+      "next_tool": "grep_corpus",
+      "next_args": {
+        "pattern": "CREATE INDEX",
+        "regex": false
+      }
+    },
+    {
+      "step": 5,
+      "tool": "grep_corpus",
+      "args": {
+        "pattern": "CREATE INDEX",
+        "regex": false
+      },
+      "assistant_note": "Найду справочную страницу `CREATE INDEX` в корпусе.",
+      "result_ids": [
+        "66234594b3b58823",
+        "79b169b6581a3b3b",
+        "a19cda5ee6a837d6",
+        "746c770ab3febe35",
+        "38d2e63e37cd1d11",
+        "fc6054f964fe3400",
+        "3548c6a494d861fb",
+        "a76584d772b485a9",
+        "f60ae65f5d37a14f",
+        "d177a91b0dfb5d10",
+        "6b7064275fdf8c19",
+        "2ee00849d0277953",
+        "873900759fae1c3f",
+        "17113ad7320f25aa",
+        "6a7fec3164930a6f",
+        "a867c033b2ad4328",
+        "144be2eafd8a1d36",
+        "ad4b12a618849520"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-collations.md",
+          "line_start": 16,
+          "line_end": 16
+        },
+        {
+          "rel_path": "docs/indexes/indexes-collations.md",
+          "line_start": 37,
+          "line_end": 37
+        },
+        {
+          "rel_path": "docs/indexes/indexes-expressional.md",
+          "line_start": 18,
+          "line_end": 18
+        },
+        {
+          "rel_path": "docs/indexes/indexes-expressional.md",
+          "line_start": 34,
+          "line_end": 34
+        },
+        {
+          "rel_path": "docs/indexes/indexes-expressional.md",
+          "line_start": 37,
+          "line_end": 37
+        },
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 27,
+          "line_end": 27
+        },
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 47,
+          "line_end": 47
+        },
+        {
+          "rel_path": "docs/indexes/indexes-index-only-scans.md",
+          "line_start": 65,
+          "line_end": 65
+        },
+        {
+          "rel_path": "docs/indexes/indexes-intro.md",
+          "line_start": 30,
+          "line_end": 30
+        },
+        {
+          "rel_path": "docs/indexes/indexes-multicolumn.md",
+          "line_start": 27,
+          "line_end": 27
+        },
+        {
+          "rel_path": "docs/indexes/indexes-opclass.md",
+          "line_start": 9,
+          "line_end": 9
+        },
+        {
+          "rel_path": "docs/indexes/indexes-opclass.md",
+          "line_start": 16,
+          "line_end": 16
+        },
+        {
+          "rel_path": "docs/indexes/indexes-ordering.md",
+          "line_start": 15,
+          "line_end": 15
+        },
+        {
+          "rel_path": "docs/indexes/indexes-ordering.md",
+          "line_start": 16,
+          "line_end": 16
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 28,
+          "line_end": 28
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 61,
+          "line_end": 61
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 123,
+          "line_end": 123
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 124,
+          "line_end": 124
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 125,
+          "line_end": 125
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 127,
+          "line_end": 127
+        },
+        {
+          "rel_path": "docs/indexes/indexes-partial.md",
+          "line_start": 134,
+          "line_end": 134
+        },
+        {
+          "rel_path": "docs/indexes/indexes-types.md",
+          "line_start": 11,
+          "line_end": 11
+        },
+        {
+          "rel_path": "docs/indexes/indexes-types.md",
+          "line_start": 15,
+          "line_end": 15
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-types.md",
+        "start_line": 1,
+        "end_line": 40
+      }
+    },
+    {
+      "step": 6,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-types.md",
+        "start_line": 1,
+        "end_line": 40
+      },
+      "assistant_note": "Прочитаю раздел о типах индексов, где обычно упоминается значение по умолчанию.",
+      "result_ids": [
+        "f83abcfd0b83708f",
+        "ad4b12a618849520",
+        "e3bbe354feccc2b7",
+        "9dfdbc94f9e37db2"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-types.md",
+          "line_start": 1,
+          "line_end": 40
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "finish",
+      "next_args": {}
+    }
+  ],
+  "record": {
+    "question_id": "q01",
+    "question": "Какой тип индекса PostgreSQL создаёт по умолчанию, если не указан USING?",
+    "mode": "agent",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "В предоставленных фрагментах нет прямого утверждения о том, что B-tree является типом индекса по умолчанию при отсутствии ключевое слова USING. Однако из фрагмента [id=307b9d6648687d23] следует, что «Currently, only B-tree indexes can be declared unique», а примеры создания уникальных индексов не содержат указания USING, что косвенно указывает на B-tree как тип по умолчанию.",
+    "missing_info": "Прямое указание в документации: «Если USING не указан, по умолчанию создаётся B-tree индекс». В предоставленных фрагментах такого явного утверждения нет.",
+    "source_ids": [
+      "307b9d6648687d23"
+    ],
+    "sources": [
+      {
+        "id": "307b9d6648687d23",
+        "url": "https://www.postgresql.org/docs/17/indexes-unique.html#INDEXES-UNIQUE",
+        "rel_path": "docs/indexes/indexes-unique.md",
+        "line_start": 3,
+        "line_end": 17,
+        "title": "11.6. Unique Indexes"
+      }
+    ],
+    "retrieved_ids": [
+      "307b9d6648687d23",
+      "6a7fec3164930a6f",
+      "56274d2428d5616d",
+      "d177a91b0dfb5d10",
+      "88e4cdd7f0f84512",
+      "ad4b12a618849520",
+      "e3bbe354feccc2b7",
+      "fc6054f964fe3400",
+      "66234594b3b58823",
+      "a76584d772b485a9",
+      "79b169b6581a3b3b",
+      "a19cda5ee6a837d6",
+      "746c770ab3febe35",
+      "38d2e63e37cd1d11",
+      "3548c6a494d861fb",
+      "f60ae65f5d37a14f",
+      "6b7064275fdf8c19",
+      "2ee00849d0277953",
+      "873900759fae1c3f",
+      "17113ad7320f25aa",
+      "a867c033b2ad4328",
+      "144be2eafd8a1d36",
+      "f83abcfd0b83708f",
+      "9dfdbc94f9e37db2"
+    ],
+    "context_ids": [
+      "307b9d6648687d23",
+      "6a7fec3164930a6f",
+      "56274d2428d5616d"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 27.08,
+    "llm_calls": 8,
+    "tool_calls": {
+      "search_docs": 1,
+      "search_fulltext": 1,
+      "grep_corpus": 3,
+      "read_file": 1
+    },
+    "stop_reason": "model_finished",
+    "error_stage": "",
+    "error": ""
+  }
+}

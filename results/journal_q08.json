@@ -1,0 +1,244 @@
+{
+  "question_id": "q08",
+  "question": "Как PostgreSQL объединяет несколько индексов в плане запроса и как это отражается в EXPLAIN?",
+  "max_tool_calls": 8,
+  "stop_reason": "model_finished",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_docs",
+      "args": {
+        "query": "combining multiple indexes bitmap index scan query plan"
+      },
+      "assistant_note": "Начну с поиска информации о том, как PostgreSQL комбинирует несколько индексов в плане запроса.",
+      "result_ids": [
+        "fb15738c1125e331",
+        "a19cda5ee6a837d6",
+        "35c4a7ab97a34565",
+        "d59a9962bd450e3b",
+        "498bd6da2cfcb378",
+        "6fa80a50278c9349"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "search_fulltext",
+      "next_args": {
+        "query": "bitmap index scan multiple indexes",
+        "k": 8
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_fulltext",
+      "args": {
+        "query": "bitmap index scan multiple indexes",
+        "k": 8
+      },
+      "assistant_note": "Начну с поиска информации о том, как PostgreSQL комбинирует несколько индексов в плане запроса.",
+      "result_ids": [
+        "5f041bc50c14fc46",
+        "fb15738c1125e331",
+        "35c4a7ab97a34565",
+        "307b9d6648687d23",
+        "66234594b3b58823",
+        "8e2a225469aa70d3"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-bitmap-scans.md"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-bitmap-scans.md"
+      },
+      "assistant_note": "Нашёл ключевой раздел 11.5. Прочитаю полный файл о bitmap-сканах и посмотрю, как это отображается в EXPLAIN.",
+      "result_ids": [
+        "35c4a7ab97a34565",
+        "fb15738c1125e331"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-bitmap-scans.md",
+          "line_start": 1,
+          "line_end": 11
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 154,
+        "end_line": 200
+      }
+    },
+    {
+      "step": 4,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 154,
+        "end_line": 200
+      },
+      "assistant_note": "Нашёл ключевой раздел 11.5. Прочитаю полный файл о bitmap-сканах и посмотрю, как это отображается в EXPLAIN.",
+      "result_ids": [
+        "17012b0def256e46",
+        "5f041bc50c14fc46",
+        "0cf9a9e6613f4ab5",
+        "54222916af9beca2",
+        "d9b956dedb413f6a"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/query-plans/using-explain.md",
+          "line_start": 154,
+          "line_end": 200
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/indexes/indexes-bitmap-scans.md",
+        "start_line": 1,
+        "end_line": 60
+      }
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/indexes-bitmap-scans.md",
+        "start_line": 1,
+        "end_line": 60
+      },
+      "assistant_note": "Файл bitmap-сканов обрезан на 11 строках, а пример EXPLAIN тоже обрывается. Прочитаю продолжение обоих файлов.",
+      "result_ids": [
+        "35c4a7ab97a34565",
+        "fb15738c1125e331"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/indexes/indexes-bitmap-scans.md",
+          "line_start": 1,
+          "line_end": 11
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 160,
+        "end_line": 185
+      }
+    },
+    {
+      "step": 6,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 160,
+        "end_line": 185
+      },
+      "assistant_note": "Файл bitmap-сканов обрезан на 11 строках, а пример EXPLAIN тоже обрывается. Прочитаю продолжение обоих файлов.",
+      "result_ids": [
+        "5f041bc50c14fc46",
+        "0cf9a9e6613f4ab5",
+        "54222916af9beca2"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/query-plans/using-explain.md",
+          "line_start": 160,
+          "line_end": 185
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "finish",
+      "next_args": {}
+    }
+  ],
+  "record": {
+    "question_id": "q08",
+    "question": "Как PostgreSQL объединяет несколько индексов в плане запроса и как это отражается в EXPLAIN?",
+    "mode": "agent",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "PostgreSQL объединяет несколько индексов с помощью механизма **bitmap-сканирования** (раздел 11.5 «Combining Multiple Indexes»):\n\n**Механизм работы:**\n1. Система сканирует каждый нужный индекс и строит в памяти **bitmap** (битовую карту), в которой отмечены позиции строк таблицы, удовлетворяющих условиям данного индекса.\n2. Полученные bitmap'ы объединяются операциями **AND** и **OR** в соответствии с логикой запроса.\n3. Затем по итоговой bitmap'е посещаются фактические строки таблицы и возвращаются.\n\n**Примеры:**\n- `WHERE x = 42 OR x = 47 OR x = 53 OR x = 99` — разбивается на четыре отдельных скана одного индекса по `x`, результаты OR'ятся.\n- `WHERE x = 5 AND y = 6` при наличии отдельных индексов на `x` и `y` — каждый индекс сканируется со своим условием, результаты AND'ятся.\n\n**Важные особенности:**\n- Строки таблицы посещаются в **физическом порядке** (так как bitmap устроена именно так), поэтому **порядок, заданный индексами, теряется**. Если в запросе есть `ORDER BY`, потребуется отдельный шаг сортировки.\n- Каждый дополнительный индексный скан добавляет время, поэтому **планировщик иногда выбирает простой index scan**, даже если доступны дополнительные индексы.\n\n**Отражение в EXPLAIN:**\nВ предоставленных фрагментах конкретный вид нод в выводе EXPLAIN (например, `Bitmap Index Scan`, `Bitmap Heap Scan`, `Recheck Cond`) **не описан**. Из фрагментов следует, что в плане будут присутствовать отдельные индексные сканы для каждого индекса и последующий bitmap-heap-скан, но точные названия нод и формат вывода в источниках отсутствуют.",
+    "missing_info": "В предоставленных фрагментах нет описания конкретного вида плана в EXPLAIN (названия нод: Bitmap Index Scan, Bitmap Heap Scan, Recheck Cond, Bitmap Index Scan на нескольких индексах и т. д.), а также примеров вывода EXPLAIN для запросов с объединением индексов.",
+    "source_ids": [
+      "fb15738c1125e331",
+      "35c4a7ab97a34565"
+    ],
+    "sources": [
+      {
+        "id": "fb15738c1125e331",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+        "rel_path": "docs/indexes/indexes-bitmap-scans.md",
+        "line_start": 3,
+        "line_end": 11,
+        "title": "11.5. Combining Multiple Indexes"
+      },
+      {
+        "id": "35c4a7ab97a34565",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html",
+        "rel_path": "docs/indexes/indexes-bitmap-scans.md",
+        "line_start": 1,
+        "line_end": 2,
+        "title": "11.5. Combining Multiple Indexes"
+      }
+    ],
+    "retrieved_ids": [
+      "fb15738c1125e331",
+      "a19cda5ee6a837d6",
+      "35c4a7ab97a34565",
+      "d59a9962bd450e3b",
+      "498bd6da2cfcb378",
+      "6fa80a50278c9349",
+      "5f041bc50c14fc46",
+      "307b9d6648687d23",
+      "66234594b3b58823",
+      "8e2a225469aa70d3",
+      "17012b0def256e46",
+      "0cf9a9e6613f4ab5",
+      "54222916af9beca2",
+      "d9b956dedb413f6a"
+    ],
+    "context_ids": [
+      "fb15738c1125e331",
+      "a19cda5ee6a837d6",
+      "35c4a7ab97a34565",
+      "d59a9962bd450e3b"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 36.4,
+    "llm_calls": 5,
+    "tool_calls": {
+      "search_docs": 1,
+      "search_fulltext": 1,
+      "read_file": 4
+    },
+    "stop_reason": "model_finished",
+    "error_stage": "",
+    "error": ""
+  }
+}

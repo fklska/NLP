@@ -1,0 +1,579 @@
+[
+  {
+    "question_id": "q01",
+    "question": "Какой тип индекса PostgreSQL создаёт по умолчанию, если не указан USING?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "insufficient_context",
+    "answer": "В предоставленных фрагментах контекста нет информации о том, какой тип индекса создаётся по умолчанию при отсутствии указания USING.",
+    "missing_info": "Необходим фрагмент документации, описывающий синтаксис CREATE INDEX или раздел 11.2 (Index Types), содержащий текст о типе индекса по умолчанию.",
+    "source_ids": [],
+    "sources": [],
+    "retrieved_ids": [
+      "3c982391a8b2cb76",
+      "f83abcfd0b83708f",
+      "a62e11d28689a7d9",
+      "436bd60e8049e10a",
+      "aac1c5e6815a8494",
+      "97e253759df11561"
+    ],
+    "context_ids": [
+      "3c982391a8b2cb76",
+      "f83abcfd0b83708f",
+      "a62e11d28689a7d9",
+      "436bd60e8049e10a",
+      "aac1c5e6815a8494",
+      "97e253759df11561"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 4.36,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q02",
+    "question": "Для каких данных предназначен GIN-индекс и какие условия он умеет ускорять?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "insufficient_context",
+    "answer": "В предоставленном контексте нет информации о GIN-индексе, его назначении и поддерживаемых условиях.",
+    "missing_info": "Не хватает фрагментов документации, описывающих GIN-индекс: для каких типов данных он предназначен (массивы, hstore, JSONB, полнотекстовый поиск и т. д.) и какие операторы/условия он поддерживает (contains, contained-by, full-text match и др.).",
+    "source_ids": [],
+    "sources": [],
+    "retrieved_ids": [
+      "0ad7248e3afa34f5",
+      "4993c96f371ba203",
+      "eb452f1cedabc2a5",
+      "8e2a225469aa70d3",
+      "987db2adf96e57a4",
+      "f20005b9096e4648"
+    ],
+    "context_ids": [
+      "0ad7248e3afa34f5",
+      "4993c96f371ba203"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 4.49,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q03",
+    "question": "Что такое BRIN-индекс и для каких данных он подходит?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "BRIN (Block Range INdexes) — это тип индекса в PostgreSQL, который хранит сводную информацию (summaries) о значениях, хранящихся в последовательных физических диапазонах блоков таблицы.\n\n**Для каких данных подходит:**\n\nBRIN-индексы наиболее эффективны для столбцов, значения которых хорошо коррелируют с физическим порядком строк в таблице. То есть данные должны быть «упорядочены» по физическому расположению на диске.\n\nТипичные примеры таких данных:\n- временные метки (timestamps) в лог-таблицах, где записи добавляются последовательно;\n- последовательные идентификаторы (serial/identity);\n- данные, которые были отсортированы по данному столбцу при загрузке.\n\n**Как работает:**\n\nДля типов данных с линейным порядком сортировки индекс хранит минимальное и максимальное значения для каждого диапазона блоков. Это позволяет поддерживать запросы с операторами:\n\n```\n<   <=   =   >=   >\n```\n\n**Преимущество:** BRIN-индексы занимают очень мало места по сравнению с B-tree или GIN, так как хранят лишь сводку по каждому диапазону блоков, а не каждое значение. Однако при отсутствии корреляции между значениями и физическим порядком строк эффективность резко падает.",
+    "missing_info": "В контексте нет конкретных примеров использования BRIN (например, для timestamp или serial), а также нет информации о том, как создать BRIN-индекс (синтаксис CREATE INDEX ... USING brin) и о рекомендациях по выбору размера блока (pages_per_range).",
+    "source_ids": [
+      "da279e42bcfd8918"
+    ],
+    "sources": [
+      {
+        "id": "da279e42bcfd8918",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BRIN",
+        "rel_path": "docs/indexes/indexes-types.md",
+        "line_start": 88,
+        "line_end": 97,
+        "title": "11.2. Index Types"
+      }
+    ],
+    "retrieved_ids": [
+      "da279e42bcfd8918",
+      "b2c531da85ecf9c1",
+      "0ad7248e3afa34f5",
+      "0cf9a9e6613f4ab5",
+      "3c982391a8b2cb76",
+      "436bd60e8049e10a"
+    ],
+    "context_ids": [
+      "da279e42bcfd8918",
+      "b2c531da85ecf9c1",
+      "0ad7248e3afa34f5",
+      "0cf9a9e6613f4ab5",
+      "3c982391a8b2cb76",
+      "436bd60e8049e10a"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 7.45,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q04",
+    "question": "Когда движок может вернуть результат прямо из индекса и избежать обращения к строкам таблицы?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "Движок PostgreSQL может вернуть результат прямо из индекса (index-only scan) и избежать обращения к строкам таблицы (heap) при соблюдении двух фундаментальных ограничений:\n\n1. **Тип индекса должен поддерживать index-only scans.** B-tree-индексы поддерживают их всегда. GiST и SP-GiST поддерживают для некоторых operator classes, но не для всех. GIN-индексы не поддерживают, так как каждая запись индекса обычно содержит лишь часть исходного значения данных. Базовое требование — индекс должен физически хранить (или уметь восстановить) исходное значение данных для каждой записи.\n\n2. **Запрос должен ссылаться только на столбцы, хранящиеся в индексе.** Например, если индекс создан на столбцах x и y, то запрос может использовать index-only scan, если в SELECT и WHERE фигурируют только эти столбцы.\n\nДополнительно: если таблица часто изменяется, то index-only scan может всё равно потребовать обращения к heap, что делает включение дополнительных (payload) столбцов в индекс менее полезным.",
+    "missing_info": "В предоставленных фрагментах не упомянуто важное дополнительное условие: для index-only scan соответствующие heap-строки должны быть «видимы» (visibility map должна быть установлена для соответствующих страниц). Если строки помечены как удалённые (dead tuples), движок всё равно будет обращаться к heap для проверки видимости. Это условие обычно описывается в документации, но в данном контексте отсутствует.",
+    "source_ids": [
+      "d59a9962bd450e3b",
+      "38d2e63e37cd1d11"
+    ],
+    "sources": [
+      {
+        "id": "d59a9962bd450e3b",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+        "rel_path": "docs/indexes/indexes-index-only-scans.md",
+        "line_start": 5,
+        "line_end": 10,
+        "title": "11.9. Index-Only Scans and Covering Indexes"
+      },
+      {
+        "id": "38d2e63e37cd1d11",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+        "rel_path": "docs/indexes/indexes-index-only-scans.md",
+        "line_start": 41,
+        "line_end": 50,
+        "title": "11.9. Index-Only Scans and Covering Indexes"
+      }
+    ],
+    "retrieved_ids": [
+      "eaefd573187fb45b",
+      "29c29545bb00bd1f",
+      "38d2e63e37cd1d11",
+      "d59a9962bd450e3b",
+      "987db2adf96e57a4",
+      "f722ca2bdf1c97da"
+    ],
+    "context_ids": [
+      "eaefd573187fb45b",
+      "29c29545bb00bd1f",
+      "38d2e63e37cd1d11",
+      "d59a9962bd450e3b",
+      "987db2adf96e57a4"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 11.14,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q05",
+    "question": "Как индекс находит записи по отдельным элементам массива, не сканируя каждое значение целиком?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "insufficient_context",
+    "answer": "В предоставленных фрагментах документации нет информации о том, как индексы (например, GIN) находят записи по отдельным элементам массива.",
+    "missing_info": "Не хватает фрагментов, описывающих GIN-индексы (Generalized Inverted Index) и механизм индексирования отдельных элементов составных типов (массивов, hstore, jsonb).",
+    "source_ids": [],
+    "sources": [],
+    "retrieved_ids": [
+      "2ee00849d0277953",
+      "6fa80a50278c9349",
+      "17113ad7320f25aa",
+      "f2a614ab91a0e06b",
+      "bba432a8d0ac1dfb",
+      "f231d7b9a0901203"
+    ],
+    "context_ids": [
+      "2ee00849d0277953",
+      "6fa80a50278c9349",
+      "17113ad7320f25aa",
+      "f2a614ab91a0e06b",
+      "bba432a8d0ac1dfb"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 5.67,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q06",
+    "question": "Когда один многоколоночный B-tree эффективен для запросов с несколькими условиями и как порядок колонок влияет на его использование?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "В предоставленном контексте нет прямого и полного объяснения того, как порядок колонок в многоколоночном B-tree влияет на использование индекса для запросов с несколькими условиями в WHERE. Однако есть косвенные сведения:\n\n1. Из примера с EXPLAIN видно, что если индекс создан только на колонке `unique1`, то условие по другой колонке (`stringu1`) **не может** быть применено как index condition — оно применяется как фильтр к строкам, уже полученным через индекс. Это указывает на то, что порядок и состав колонок в индексе определяют, какие условия могут быть использованы как index condition.\n\n2. Для многоколоночных индексов порядок колонок важен: двухколоночный индекс на `(x, y)` может удовлетворить `ORDER BY x, y` при прямом сканировании или `ORDER BY x DESC, y DESC` при обратном, но **не** может удовлетворить `ORDER BY x ASC, y DESC` без специального определения порядка.\n\n3. B-tree поддерживает операторы сравнения `<, <=, =, >=, >`, а также эквивалентные конструкции `BETWEEN`, `IN`, `IS NULL`, `IS NOT NULL`.",
+    "missing_info": "В контексте отсутствует прямое описание правила «левого префикса» для многоколоночных B-tree индексов: что индекс на (a, b, c) может использоваться для условий по a, по a и b, по a, b и c, но не для условий только по b и c (без a). Также нет объяснения того, что после колонки с условием диапазона (например, > или <) последующие колонки индекса не могут использоваться для сужения поиска (только для сортировки).",
+    "source_ids": [
+      "f231d7b9a0901203",
+      "6b7064275fdf8c19",
+      "e3bbe354feccc2b7"
+    ],
+    "sources": [
+      {
+        "id": "f231d7b9a0901203",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 110,
+        "line_end": 124,
+        "title": "14.1. Using EXPLAIN"
+      },
+      {
+        "id": "6b7064275fdf8c19",
+        "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING",
+        "rel_path": "docs/indexes/indexes-ordering.md",
+        "line_start": 3,
+        "line_end": 23,
+        "title": "11.4. Indexes and ORDER BY"
+      },
+      {
+        "id": "e3bbe354feccc2b7",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE",
+        "rel_path": "docs/indexes/indexes-types.md",
+        "line_start": 18,
+        "line_end": 32,
+        "title": "11.2. Index Types"
+      }
+    ],
+    "retrieved_ids": [
+      "e3bbe354feccc2b7",
+      "6b7064275fdf8c19",
+      "f231d7b9a0901203",
+      "8ca6f3129bc036a9",
+      "f2a614ab91a0e06b",
+      "17012b0def256e46"
+    ],
+    "context_ids": [
+      "e3bbe354feccc2b7",
+      "6b7064275fdf8c19",
+      "f231d7b9a0901203"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 12.72,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q07",
+    "question": "Почему B-tree может ускорить ORDER BY ... LIMIT и как проверить по плану запроса, что отдельной сортировки нет?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "## Почему B-tree ускоряет ORDER BY ... LIMIT**B-tree-индекс хранит записи в отсортированном порядке** (по умолчанию — по возрастанию, NULLS LAST). Это означает, что при сканировании индекса данные уже приходят в нужном порядке, и **отдельный шаг сортировки не требуется**.\n\nКлючевой момент для комбинации с `LIMIT n`:\n\n- При **явной сортировке** (Sort node) планировщику нужно обработать **все** данные, чтобы определить первые `n` строк.\n- При **сканировании B-tree-индекса**, соответствующего `ORDER BY`, первые `n` строк извлекаются **напрямую**, без сканирования остальной части данных.\n\n> «An explicit sort will have to process all the data to identify the first n rows, but if there is an index matching the ORDER BY, the first n rows can be retrieved directly, without scanning the remainder at all.»\n\nИз всех типов индексов PostgreSQL **только B-tree** способен выдавать отсортированный вывод.\n\n## Как проверить по плану запроса, что отдельной сортировки нет**В контексте нет прямого описания** того, как именно выглядит план без узла Sort. Однако из приведённых фрагментов следует логика: если в выводе `EXPLAIN` **отсутствует узел `Sort`** (или `Incremental Sort`), а вместо него идёт `Index Scan` / `Index Only Scan` по B-tree-индексу, соответствующему порядку `ORDER BY`, — значит сортировка выполнена «бесплатно» за счёт индекса.\n\nНапример, план будет содержать что-то вроде:\n\n```\nLimit\n  ->  Index Scan using my_index ON table\n```\n\nа не:\n\n```\nLimit\n  ->  Sort\n        Sort Key: column\n        ->  Seq Scan on table\n```",
+    "missing_info": "В контексте нет явного примера плана запроса, демонстрирующего отсутствие узла Sort при использовании B-tree-индекса для ORDER BY ... LIMIT. Фрагмент из using-explain.md показывает пример Bitmap Heap Scan, но не пример Index Scan, удовлетворяющего ORDER BY без Sort. Также нет прямого указания на то, что именно искать в выводе EXPLAIN для подтверждения отсутствия сортировки.",
+    "source_ids": [
+      "e3bbe354feccc2b7",
+      "6b7064275fdf8c19",
+      "5f041bc50c14fc46"
+    ],
+    "sources": [
+      {
+        "id": "e3bbe354feccc2b7",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE",
+        "rel_path": "docs/indexes/indexes-types.md",
+        "line_start": 18,
+        "line_end": 32,
+        "title": "11.2. Index Types"
+      },
+      {
+        "id": "6b7064275fdf8c19",
+        "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING",
+        "rel_path": "docs/indexes/indexes-ordering.md",
+        "line_start": 3,
+        "line_end": 23,
+        "title": "11.4. Indexes and ORDER BY"
+      },
+      {
+        "id": "5f041bc50c14fc46",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 154,
+        "line_end": 168,
+        "title": "14.1. Using EXPLAIN"
+      }
+    ],
+    "retrieved_ids": [
+      "e3bbe354feccc2b7",
+      "6b7064275fdf8c19",
+      "5f041bc50c14fc46",
+      "d8fc5a3a52b4bc99",
+      "f2a614ab91a0e06b",
+      "17012b0def256e46"
+    ],
+    "context_ids": [
+      "e3bbe354feccc2b7",
+      "6b7064275fdf8c19",
+      "5f041bc50c14fc46"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 14.91,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q08",
+    "question": "Как PostgreSQL объединяет несколько индексов в плане запроса и как это отражается в EXPLAIN?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "insufficient_context",
+    "answer": "В предоставленном контексте отсутствуют содержательные фрагменты, описывающие механизм объединения нескольких индексов (bitmap AND/OR, bitmap heap scan) и их отображение в выводе EXPLAIN. Доступен только заголовок раздела 11.5 «Combining Multiple Indexes», но без текста.",
+    "missing_info": "Не хватает основного текста раздела 11.5 (Combining Multiple Indexes), в котором описаны bitmap AND/OR, bitmap heap scan, а также примеры вывода EXPLAIN с несколькими индексами.",
+    "source_ids": [
+      "35c4a7ab97a34565"
+    ],
+    "sources": [
+      {
+        "id": "35c4a7ab97a34565",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html",
+        "rel_path": "docs/indexes/indexes-bitmap-scans.md",
+        "line_start": 1,
+        "line_end": 2,
+        "title": "11.5. Combining Multiple Indexes"
+      }
+    ],
+    "retrieved_ids": [
+      "35c4a7ab97a34565",
+      "48e2de440570e432",
+      "a62e11d28689a7d9",
+      "f83abcfd0b83708f",
+      "eeeeff35ff264bd3",
+      "436bd60e8049e10a"
+    ],
+    "context_ids": [
+      "35c4a7ab97a34565",
+      "48e2de440570e432",
+      "a62e11d28689a7d9",
+      "f83abcfd0b83708f",
+      "eeeeff35ff264bd3",
+      "436bd60e8049e10a"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 4.43,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q09",
+    "question": "Какие узлы плана EXPLAIN показывают использование индекса и как увидеть фактические числа строк и время?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "## Узлы плана EXPLAIN, показывающие использование индекса\n\nВ плане EXPLAIN использование индекса проявляется в следующих узлах:\n\n1. **Index Scan** — прямой скан по индексу. В выводе присутствует поле `Index Cond`, содержащее условие, по которому выполняется поиск в индексе. Например:\n   ```\n   Index Cond: (unique2 = t1.unique2)\n   ```\n   или\n   ```\n   Index Cond: (f1 @> '((0.5,2))'::polygon)\n   ```\n\n2. **Bitmap Heap Scan** — скан таблицы по результатам bitmap-индекса. В выводе присутствует поле `Recheck Cond`, указывающее условие, которое проверяется повторно на строках таблицы. Например:\n   ```\n   Bitmap Heap Scan on tenk1  (cost=25.07..60.11 rows=10 width=244)\n     Recheck Cond: ((unique1 < 10) AND (unique2 > 9000))\n   ```\n\n3. **Bitmap Index Scan** — узел, который непосредственно обращается к индексу для построения bitmap (в контексте упоминается как часть bitmap-плана).\n\n## Как увидеть фактические числа строк и время\n\nДля получения фактических (а не оценочных) значений используется опция **ANALYZE**:\n\n```sql\nEXPLAIN ANALYZE SELECT ...;\n```\n\nС этой опцией EXPLAIN **реально выполняет запрос** и отображает:\n- **actual time** — фактическое время выполнения узла (в миллисекундах);\n- **rows** — фактическое число строк, возвращённых узлом;\n- **loops** — сколько раз узел был выполнен (важно для вложенных циклов: значения `actual time` и `rows` показываются как **средние на один проход**; чтобы получить общее время, нужно умножить на `loops`).\n\nПример вывода:\n```\nNested Loop  (cost=4.65..118.50 rows=10 width=488)\n  (actual time=0.017..0.051 rows=10 loops=1)\n```\n\nДополнительно можно добавить опцию **BUFFERS** для получения статистики по буферам:\n\n```sql\nEXPLAIN (ANALYZE, BUFFERS) SELECT ...;\n```\n\nЭто покажет, например, `Heap Blocks: exact=10` — сколько блоков таблицы было прочитано.",
+    "missing_info": "В контексте нет отдельного примера узла Bitmap Index Scan с его полным выводом (только косвенное упоминание). Также не описаны все возможные варианты узлов индекса (например, Index Only Scan, Index Scan Backward).",
+    "source_ids": [
+      "017fe7a44b3a83ea",
+      "987db2adf96e57a4",
+      "eaefd573187fb45b",
+      "f59bb9aa036c05b5"
+    ],
+    "sources": [
+      {
+        "id": "017fe7a44b3a83ea",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 363,
+        "line_end": 379,
+        "title": "14.1. Using EXPLAIN"
+      },
+      {
+        "id": "987db2adf96e57a4",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 387,
+        "line_end": 396,
+        "title": "14.1. Using EXPLAIN"
+      },
+      {
+        "id": "eaefd573187fb45b",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 462,
+        "line_end": 480,
+        "title": "14.1. Using EXPLAIN"
+      },
+      {
+        "id": "f59bb9aa036c05b5",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 206,
+        "line_end": 210,
+        "title": "14.1. Using EXPLAIN"
+      }
+    ],
+    "retrieved_ids": [
+      "987db2adf96e57a4",
+      "eb452f1cedabc2a5",
+      "eaefd573187fb45b",
+      "017fe7a44b3a83ea",
+      "f59bb9aa036c05b5",
+      "498bd6da2cfcb378"
+    ],
+    "context_ids": [
+      "987db2adf96e57a4",
+      "eb452f1cedabc2a5",
+      "eaefd573187fb45b",
+      "017fe7a44b3a83ea",
+      "f59bb9aa036c05b5"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 15.77,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q10",
+    "question": "Сколько миллисекунд займёт запрос на моём сервере при 100 параллельных пользователях?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "insufficient_context",
+    "answer": "В предоставленных фрагментах документации нет информации о том, как оценить время выполнения запроса при 100 параллельных пользователях на вашем сервере. Приведённые примеры EXPLAIN ANALYZE показывают время выполнения для конкретных тестовых запросов (0.143 мс, 3.036 мс) в режиме одиночного пользователя, что не применимо к вашей задаче.",
+    "missing_info": "Для ответа на этот вопрос необходимы: (1) конкретный SQL-запрос, (2) характеристики вашего сервера (CPU, RAM, диск, сеть), (3) размер и структура данных, (4) информация о нагрузке и типе конкурентного доступа. В документации PostgreSQL 17 (раздел EXPLAIN) описаны только инструменты анализа плана запроса, но не методы прогнозирования производительности под параллельной нагрузкой.",
+    "source_ids": [],
+    "sources": [],
+    "retrieved_ids": [
+      "b1cf316602b0635a",
+      "926c3f4ab2216ccd",
+      "4680f8ab54622894",
+      "d9b956dedb413f6a",
+      "5b852b94116ba15b",
+      "e77f3eac95aa6125"
+    ],
+    "context_ids": [
+      "b1cf316602b0635a",
+      "926c3f4ab2216ccd",
+      "4680f8ab54622894",
+      "d9b956dedb413f6a",
+      "5b852b94116ba15b"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 6.86,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q11",
+    "question": "Сколько места на диске займёт моя таблица после загрузки миллиона строк?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "insufficient_context",
+    "answer": "В предоставленных фрагментах документации нет информации о расчёте размера таблицы на диске. Все фрагменты посвящены работе с EXPLAIN и планам запросов.",
+    "missing_info": "Не хватает сведений о структуре хранения данных в PostgreSQL (размер страницы, overhead на кортеж, заполнение страницы) и о том, как оценить размер таблицы на диске по количеству строк и ширине кортежа.",
+    "source_ids": [],
+    "sources": [],
+    "retrieved_ids": [
+      "d9b956dedb413f6a",
+      "926c3f4ab2216ccd",
+      "72c288bdc10de05a",
+      "4680f8ab54622894",
+      "5b852b94116ba15b",
+      "e77f3eac95aa6125"
+    ],
+    "context_ids": [
+      "d9b956dedb413f6a",
+      "926c3f4ab2216ccd",
+      "72c288bdc10de05a",
+      "4680f8ab54622894",
+      "5b852b94116ba15b"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 6.76,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  },
+  {
+    "question_id": "q12",
+    "question": "Какой сервер нужен, чтобы мой запрос всегда выполнялся быстрее 10 мс при пиковой нагрузке?",
+    "mode": "baseline",
+    "scheme": "structural",
+    "status": "insufficient_context",
+    "answer": "В предоставленных фрагментах документации нет информации о выборе сервера или аппаратных требованиях для обеспечения SLA по времени отклика при пиковой нагрузке. Контекст посвящён исключительно использованию EXPLAIN и EXPLAIN ANALYZE для анализа планов запросов.",
+    "missing_info": "Не хватает сведений о рекомендациях по выбору сервера, аппаратных требованиях, нагрузочном тестировании и обеспечении гарантированного времени отклика запросов.",
+    "source_ids": [],
+    "sources": [],
+    "retrieved_ids": [
+      "5b852b94116ba15b",
+      "926c3f4ab2216ccd",
+      "f20005b9096e4648",
+      "b1cf316602b0635a",
+      "4993c96f371ba203",
+      "5887665a029301b2"
+    ],
+    "context_ids": [
+      "5b852b94116ba15b",
+      "926c3f4ab2216ccd",
+      "f20005b9096e4648",
+      "b1cf316602b0635a"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 6.43,
+    "llm_calls": 1,
+    "tool_calls": {},
+    "stop_reason": "finished",
+    "error_stage": "",
+    "error": ""
+  }
+]

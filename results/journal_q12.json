@@ -1,0 +1,161 @@
+{
+  "question_id": "q12",
+  "question": "Какой сервер нужен, чтобы мой запрос всегда выполнялся быстрее 10 мс при пиковой нагрузке?",
+  "max_tool_calls": 8,
+  "stop_reason": "model_finished",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_docs",
+      "args": {
+        "query": "hardware requirements server performance latency"
+      },
+      "assistant_note": "",
+      "result_ids": [
+        "4993c96f371ba203",
+        "b1cf316602b0635a",
+        "5b852b94116ba15b",
+        "926c3f4ab2216ccd",
+        "5887665a029301b2",
+        "eb452f1cedabc2a5"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "search_fulltext",
+      "next_args": {
+        "query": "performance tuning hardware recommendations"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_fulltext",
+      "args": {
+        "query": "performance tuning hardware recommendations"
+      },
+      "assistant_note": "",
+      "result_ids": [
+        "e295cdd540977ea5",
+        "144be2eafd8a1d36",
+        "6fa80a50278c9349",
+        "d59a9962bd450e3b",
+        "17113ad7320f25aa",
+        "3bb994a4d4aa9de7"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "search_docs",
+      "next_args": {
+        "query": "PostgreSQL performance tuning guide hardware CPU memory disk"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "search_docs",
+      "args": {
+        "query": "PostgreSQL performance tuning guide hardware CPU memory disk"
+      },
+      "assistant_note": "Результаты пока не дают прямого ответа. Поищу разделы о производительности и настройке.",
+      "result_ids": [
+        "5b852b94116ba15b",
+        "eb452f1cedabc2a5",
+        "926c3f4ab2216ccd",
+        "d59a9962bd450e3b",
+        "7ede97ddd12d488b",
+        "e748782afe9ca321"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "grep_corpus",
+      "next_args": {
+        "pattern": "hardware",
+        "path": "docs"
+      }
+    },
+    {
+      "step": 4,
+      "tool": "grep_corpus",
+      "args": {
+        "pattern": "hardware",
+        "path": "docs"
+      },
+      "assistant_note": "Результаты пока не дают прямого ответа. Поищу разделы о производительности и настройке.",
+      "result_ids": [],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "list_dir",
+      "next_args": {
+        "path": "docs"
+      }
+    },
+    {
+      "step": 5,
+      "tool": "list_dir",
+      "args": {
+        "path": "docs"
+      },
+      "assistant_note": "Поиск по слову \"hardware\" не дал результатов. Проверю структуру документации на наличие разделов о производительности.",
+      "result_ids": [],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "finish",
+      "next_args": {}
+    }
+  ],
+  "record": {
+    "question_id": "q12",
+    "question": "Какой сервер нужен, чтобы мой запрос всегда выполнялся быстрее 10 мс при пиковой нагрузке?",
+    "mode": "agent",
+    "scheme": "structural",
+    "status": "insufficient_context",
+    "answer": "Предоставленные фрагменты документации не содержат информации о требованиях к серверному оборудованию для обеспечения гарантированного времени выполнения запроса. Они описывают только использование EXPLAIN ANALYZE и его ограничения при измерении времени выполнения.",
+    "missing_info": "Для ответа на этот вопрос необходимы сведения о: sizing-рекомендациях PostgreSQL, влиянии аппаратного обеспечения (CPU, RAM, IOPS) на латентность запросов, методах оценки производительности под нагрузкой (benchmarking), а также о механизмах кэширования и планировщика, которые определяют, при каких условиях запрос может уложиться в заданный SLA.",
+    "source_ids": [],
+    "sources": [],
+    "retrieved_ids": [
+      "4993c96f371ba203",
+      "b1cf316602b0635a",
+      "5b852b94116ba15b",
+      "926c3f4ab2216ccd",
+      "5887665a029301b2",
+      "eb452f1cedabc2a5",
+      "e295cdd540977ea5",
+      "144be2eafd8a1d36",
+      "6fa80a50278c9349",
+      "d59a9962bd450e3b",
+      "17113ad7320f25aa",
+      "3bb994a4d4aa9de7",
+      "7ede97ddd12d488b",
+      "e748782afe9ca321"
+    ],
+    "context_ids": [
+      "4993c96f371ba203",
+      "b1cf316602b0635a"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 24.35,
+    "llm_calls": 5,
+    "tool_calls": {
+      "search_docs": 2,
+      "search_fulltext": 1,
+      "grep_corpus": 1,
+      "list_dir": 1
+    },
+    "stop_reason": "model_finished",
+    "error_stage": "",
+    "error": ""
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "question_id": "q09",
+  "question": "Какие узлы плана EXPLAIN показывают использование индекса и как увидеть фактические числа строк и время?",
+  "max_tool_calls": 8,
+  "stop_reason": "model_finished",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "search_docs",
+      "args": {
+        "query": "EXPLAIN plan nodes index scan actual rows timing ANALYZE"
+      },
+      "assistant_note": "",
+      "result_ids": [
+        "eb452f1cedabc2a5",
+        "f722ca2bdf1c97da",
+        "987db2adf96e57a4",
+        "29c29545bb00bd1f",
+        "d85d7a69ebb46490",
+        "0ad7248e3afa34f5"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "search_fulltext",
+      "next_args": {
+        "query": "Index Scan Index Only Scan Bitmap Heap Scan EXPLAIN"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_fulltext",
+      "args": {
+        "query": "Index Scan Index Only Scan Bitmap Heap Scan EXPLAIN"
+      },
+      "assistant_note": "",
+      "result_ids": [
+        "6fa80a50278c9349",
+        "b5454630fa851ce4",
+        "017fe7a44b3a83ea",
+        "5b852b94116ba15b",
+        "d9b956dedb413f6a",
+        "e80d9d36348a0bdd"
+      ],
+      "locations": [],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 1,
+        "end_line": 120
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 1,
+        "end_line": 120
+      },
+      "assistant_note": "Нашёл основные разделы. Прочитаю файл `using-explain.md` для деталей об узлах индекса и опции ANALYZE.",
+      "result_ids": [
+        "e748782afe9ca321",
+        "80316d10ce03c0a4",
+        "f31b65e2a85cbc9b",
+        "78232296b4b33f2c",
+        "d85d7a69ebb46490"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/query-plans/using-explain.md",
+          "line_start": 1,
+          "line_end": 36
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": true,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 400,
+        "end_line": 540
+      }
+    },
+    {
+      "step": 4,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 400,
+        "end_line": 540
+      },
+      "assistant_note": "Нашёл основные разделы. Прочитаю файл `using-explain.md` для деталей об узлах индекса и опции ANALYZE.",
+      "result_ids": [
+        "0ad7248e3afa34f5",
+        "4680f8ab54622894",
+        "32a5f30aa5630e05",
+        "bf6f2748d60c2ad7",
+        "29c29545bb00bd1f",
+        "eaefd573187fb45b"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/query-plans/using-explain.md",
+          "line_start": 400,
+          "line_end": 462
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": true,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 60,
+        "end_line": 200
+      }
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 60,
+        "end_line": 200
+      },
+      "assistant_note": "Прочитаю раздел с примерами индексов (строки 60–200) и начало раздела ANALYZE (строки 370–400).",
+      "result_ids": [
+        "f722ca2bdf1c97da",
+        "72c288bdc10de05a",
+        "5b852b94116ba15b",
+        "498bd6da2cfcb378",
+        "b5454630fa851ce4",
+        "f231d7b9a0901203"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/query-plans/using-explain.md",
+          "line_start": 60,
+          "line_end": 118
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": true,
+      "next_tool": "read_file",
+      "next_args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 370,
+        "end_line": 400
+      }
+    },
+    {
+      "step": 6,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 370,
+        "end_line": 400
+      },
+      "assistant_note": "Прочитаю раздел с примерами индексов (строки 60–200) и начало раздела ANALYZE (строки 370–400).",
+      "result_ids": [
+        "017fe7a44b3a83ea",
+        "f20005b9096e4648",
+        "987db2adf96e57a4",
+        "0ad7248e3afa34f5"
+      ],
+      "locations": [
+        {
+          "rel_path": "docs/query-plans/using-explain.md",
+          "line_start": 370,
+          "line_end": 400
+        }
+      ],
+      "ok": true,
+      "error": "",
+      "truncated": false,
+      "next_tool": "finish",
+      "next_args": {}
+    }
+  ],
+  "record": {
+    "question_id": "q09",
+    "question": "Какие узлы плана EXPLAIN показывают использование индекса и как увидеть фактические числа строк и время?",
+    "mode": "agent",
+    "scheme": "structural",
+    "status": "partial",
+    "answer": "## Узлы плана, показывающие использование индекса\n\nВ выводе EXPLAIN использование индекса отображается следующими узлами:\n\n- **Index Scan** — например: `Index Scan using gpolygonind on polygon_tbl (cost=0.13..8.15 rows=1 width=85)`. Под ним указывается условие `Index Cond: (f1 @> '((0.5,2))'::polygon)`.\n- **Bitmap Index Scan / Bitmap Heap Scan** — упоминаются в контексте операций UPDATE/DELETE как способ локализации строк через индекс.\n- **Index Scan** также встречается как внутренний план в nested-loop соединениях (выполняется по одному разу на каждую внешнюю строку).\n\n## Как увидеть фактические числа строк и время\n\nДля получения фактических (а не оценочных) значений используется **EXPLAIN ANALYZE**. В выводе появляются дополнительные поля:\n\n| Поле | Значение |\n|------|----------|\n| `actual time=start..end` | Фактическое время выполнения узла (мс) |\n| `rows=N` | Фактическое число строк, выданных узлом |\n| `loops=N` | Сколько раз узел был выполнен (для узлов, вызываемых повторно, например, внутренний index scan в nested loop) |\n\n> **Важно:** если `loops > 1`, то `actual time` и `rows` — это **средние значения на одно выполнение**. Чтобы получить общее время, умножьте на `loops`.\n\nПример из документации:\n```\nIndex Scan using gpolygonind on polygon_tbl  (cost=0.13..8.15 rows=1 width=85)\n    (actual time=0.074..0.074 rows=0 loops=1)\n  Index Cond: (f1 @> '((0.5,2))'::polygon)\n  Rows Removed by Index Recheck: 1\nPlanning Time: 0.039 ms\nExecution Time: 0.098 ms\n```\n\nТакже в конце вывода указываются **Planning Time** и **Execution Time** — общее время планирования и выполнения запроса.",
+    "missing_info": "В предоставленных фрагментах нет полного перечня всех типов узлов индекса (например, Index Only Scan, Bitmap Index Scan как отдельный узел с примером). Также отсутствует подробное описание всех дополнительных статистик, которые EXPLAIN ANALYZE может выводить для разных типов узлов (Sort, Hash и т.д.).",
+    "source_ids": [
+      "29c29545bb00bd1f",
+      "987db2adf96e57a4",
+      "eb452f1cedabc2a5"
+    ],
+    "sources": [
+      {
+        "id": "29c29545bb00bd1f",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 445,
+        "line_end": 469,
+        "title": "14.1. Using EXPLAIN"
+      },
+      {
+        "id": "987db2adf96e57a4",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 387,
+        "line_end": 396,
+        "title": "14.1. Using EXPLAIN"
+      },
+      {
+        "id": "eb452f1cedabc2a5",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "rel_path": "docs/query-plans/using-explain.md",
+        "line_start": 521,
+        "line_end": 531,
+        "title": "14.1. Using EXPLAIN"
+      }
+    ],
+    "retrieved_ids": [
+      "eb452f1cedabc2a5",
+      "f722ca2bdf1c97da",
+      "987db2adf96e57a4",
+      "29c29545bb00bd1f",
+      "d85d7a69ebb46490",
+      "0ad7248e3afa34f5",
+      "6fa80a50278c9349",
+      "b5454630fa851ce4",
+      "017fe7a44b3a83ea",
+      "5b852b94116ba15b",
+      "d9b956dedb413f6a",
+      "e80d9d36348a0bdd",
+      "e748782afe9ca321",
+      "80316d10ce03c0a4",
+      "f31b65e2a85cbc9b",
+      "78232296b4b33f2c",
+      "4680f8ab54622894",
+      "32a5f30aa5630e05",
+      "bf6f2748d60c2ad7",
+      "eaefd573187fb45b",
+      "72c288bdc10de05a",
+      "498bd6da2cfcb378",
+      "f231d7b9a0901203",
+      "f20005b9096e4648"
+    ],
+    "context_ids": [
+      "eb452f1cedabc2a5",
+      "f722ca2bdf1c97da",
+      "987db2adf96e57a4",
+      "29c29545bb00bd1f",
+      "d85d7a69ebb46490"
+    ],
+    "validation": {
+      "ok": true,
+      "unknown_ids": [],
+      "notes": ""
+    },
+    "elapsed_s": 37.23,
+    "llm_calls": 5,
+    "tool_calls": {
+      "search_docs": 1,
+      "search_fulltext": 1,
+      "read_file": 4
+    },
+    "stop_reason": "model_finished",
+    "error_stage": "",
+    "error": ""
+  }
+}
