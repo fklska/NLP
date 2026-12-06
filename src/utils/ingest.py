@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -16,26 +16,49 @@ def _text(el) -> str:
     return re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
 
 
-def _table_md(tbl) -> str:
-    rows = [[_text(td) for td in tr.find_all(["th", "td"])] for tr in tbl.find_all("tr")]
-    rows = [r for r in rows if any(r)]
+def _table_md(table) -> str:
+    rows = [[_text(cell) for cell in row.find_all(["th", "td"])] for row in table.find_all("tr")]
+    rows = [row for row in rows if any(row)]
     if not rows:
         return ""
-    width = max(len(r) for r in rows)
-    rows = [r + [""] * (width - len(r)) for r in rows]
+    width = max(len(row) for row in rows)
+    rows = [row + [""] * (width - len(row)) for row in rows]
     lines = ["| " + " | ".join(rows[0]) + " |", "|" + "---|" * width]
-    lines += ["| " + " | ".join(r) + " |" for r in rows[1:]]
+    lines += ["| " + " | ".join(row) + " |" for row in rows[1:]]
     return "\n".join(lines)
 
 
-def _list_md(el, depth: int = 0) -> str:
-    out = []
-    for li in el.find_all("li", recursive=False):
-        out.append(f"{'  ' * depth}- {_text(li)}")
-        nested = li.find(["ul", "ol"])
+def _list_md(element, depth: int = 0) -> str:
+    output = []
+    for item in element.find_all("li", recursive=False):
+        copied = BeautifulSoup(str(item), "lxml").find("li")
+        for nested in copied.find_all(["ul", "ol"]):
+            nested.decompose()
+        output.append(f"{'  ' * depth}- {_text(copied)}")
+        nested = item.find(["ul", "ol"])
         if nested:
-            out.append(_list_md(nested, depth + 1))
-    return "\n".join(out)
+            output.append(_list_md(nested, depth + 1))
+    return "\n".join(output)
+
+
+def _heading_anchor(heading) -> str:
+    if heading.get("id"):
+        return heading["id"]
+    link = heading.find("a", href=re.compile(r"^#"))
+    if link:
+        return link.get("href", "")[1:]
+    anchor = heading.find("a", id=True)
+    if anchor:
+        return anchor.get("id", "")
+    parent_id = heading.parent.get("id", "") if heading.parent else ""
+    return "" if parent_id == "docContent" else parent_id
+
+
+def _heading_text(heading) -> str:
+    copied = BeautifulSoup(str(heading), "lxml").find(heading.name)
+    for link in copied.find_all("a", class_="self_link"):
+        link.decompose()
+    return _text(copied).removesuffix("#").strip()
 
 
 def html_to_md(html: str, base_url: str = "") -> str:
@@ -46,32 +69,29 @@ def html_to_md(html: str, base_url: str = "") -> str:
         lines.append(f"# {_text(soup.title)}")
     lines.append("")
 
-    def walk(el) -> None:
-        for child in el.children:
+    def walk(element) -> None:
+        for child in element.children:
             name = getattr(child, "name", None)
             if name is None or name in SKIP_TAGS:
                 continue
             if re.fullmatch(r"h[1-6]", name):
-                lines.append("")
-                lines.append("#" * int(name[1]) + " " + _text(child))
-                lines.append("")
+                anchor = _heading_anchor(child)
+                suffix = f" {{#{anchor}}}" if anchor else ""
+                lines.extend(["", "#" * int(name[1]) + " " + _heading_text(child) + suffix, ""])
             elif name == "p":
-                lines.append(_text(child))
-                lines.append("")
+                lines.extend([_text(child), ""])
             elif name == "pre":
                 classes = " ".join(child.get("class", []))
-                lang = "sql" if ("programlisting" in classes or "sql" in classes) else ""
-                code = child.get_text().rstrip("\n")
+                lang = "sql" if "programlisting" in classes or "sql" in classes else ""
                 lines.append(f"```{lang}")
-                lines.extend(code.split("\n"))
-                lines.append("```")
-                lines.append("")
+                lines.extend(child.get_text().rstrip("\n").split("\n"))
+                lines.extend(["```", ""])
             elif name == "table":
-                lines.append(_table_md(child))
-                lines.append("")
+                is_navigation = "nav" in child.get("class", []) or child.get("summary", "").startswith("Navigation")
+                if not is_navigation:
+                    lines.extend([_table_md(child), ""])
             elif name in ("ul", "ol"):
-                lines.append(_list_md(child))
-                lines.append("")
+                lines.extend([_list_md(child), ""])
             elif name == "a":
                 href = child.get("href", "")
                 if base_url and href.startswith("/docs/"):
@@ -81,8 +101,8 @@ def html_to_md(html: str, base_url: str = "") -> str:
                 walk(child)
 
     walk(root)
-    md = re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
-    return md.strip() + "\n"
+    markdown = re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
+    return markdown.strip() + "\n"
 
 
 def target_rel(filename: str, entry: dict) -> str:
@@ -101,7 +121,15 @@ def load_sources(settings: Settings) -> dict[str, dict]:
     if not path.exists():
         return {}
     data = json.loads(path.read_text(encoding="utf-8"))
-    return {p["file"]: p for p in data.get("pages", []) if p.get("file")}
+    return {page["file"]: page for page in data.get("pages", []) if page.get("file")}
+
+
+def _download_dates(settings: Settings) -> dict[str, str]:
+    path = settings.data_dir / "download_manifest.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {name: item.get("fetched_at", "") for name, item in data.get("files", {}).items()}
 
 
 def ingest(settings: Settings, raw_dir: Path | None = None) -> dict:
@@ -109,33 +137,42 @@ def ingest(settings: Settings, raw_dir: Path | None = None) -> dict:
     corpus = settings.corpus_dir
     corpus.mkdir(parents=True, exist_ok=True)
     sources = load_sources(settings)
+    download_dates = _download_dates(settings)
+    if raw_dir == settings.data_dir / "raw":
+        missing = [name for name, entry in sources.items() if entry.get("url") and not (raw_dir / name).is_file()]
+        if missing:
+            raise FileNotFoundError(f"Не скачаны источники: {', '.join(missing)}")
     manifest_path = corpus / "corpus_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"files": {}}
     written: list[str] = []
     skipped: list[str] = []
-    files = sorted(p for p in raw_dir.iterdir() if p.is_file() and not p.name.startswith(".")) if raw_dir.exists() else []
-    for f in files:
-        entry = sources.get(f.name, {})
-        suffix = f.suffix.lower()
+    files = sorted(path for path in raw_dir.iterdir() if path.is_file() and not path.name.startswith(".")) if raw_dir.exists() else []
+    for file in files:
+        entry = sources.get(file.name, {})
+        suffix = file.suffix.lower()
         if suffix in (".html", ".htm"):
-            text = html_to_md(f.read_text(encoding="utf-8", errors="ignore"), entry.get("url", ""))
+            text = html_to_md(file.read_text(encoding="utf-8", errors="strict"), entry.get("url", ""))
         elif suffix in (".md", ".markdown", ".txt"):
-            text = f.read_text(encoding="utf-8", errors="ignore")
+            text = file.read_text(encoding="utf-8", errors="strict")
         else:
-            skipped.append(f.name)
+            skipped.append(file.name)
             continue
-        rel = target_rel(f.name, entry)
-        out = corpus / rel
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(text, encoding="utf-8")
+        rel = target_rel(file.name, entry)
+        output = corpus / rel
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(text, encoding="utf-8")
+        fetched_at = download_dates.get(file.name) or entry.get("fetched_at")
+        if not fetched_at:
+            fetched_at = datetime.fromtimestamp(file.stat().st_mtime).astimezone().isoformat(timespec="seconds")
         manifest["files"][rel] = {
             "source_url": entry.get("url", ""),
-            "fetched_at": entry.get("fetched_at") or date.today().isoformat(),
+            "fetched_at": fetched_at,
             "title": entry.get("title", ""),
-            "raw_file": f.name,
+            "raw_file": file.name,
+            "source_type": "docs",
         }
         written.append(rel)
-    manifest["generated_at"] = datetime.now().isoformat(timespec="seconds")
+    manifest["generated_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     return {"written": written, "skipped": skipped, "manifest": str(manifest_path)}
 

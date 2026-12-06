@@ -1,18 +1,17 @@
 {
-  "_comment": "Черновик манифеста PostgreSQL 17. Слаги страниц 11.8-11.12 уточните по оглавлению https://www.postgresql.org/docs/17/indexes.html и поправьте status на 'ok'. Файлы вне этого списка тоже обрабатываются ingest ( кладутся в corpus/extra/ ).",
   "pages": [
-    {"file": "indexes-intro.html", "url": "https://www.postgresql.org/docs/17/indexes-intro.html", "title": "11.1. Introduction (Indexes)", "target": "docs/indexes/indexes-intro.md", "status": "todo"},
-    {"file": "indexes-btree.html", "url": "https://www.postgresql.org/docs/17/indexes-btree.html", "title": "11.2. B-Tree", "target": "docs/indexes/indexes-btree.md", "status": "todo"},
-    {"file": "indexes-hash.html", "url": "https://www.postgresql.org/docs/17/indexes-hash.html", "title": "11.3. Hash", "target": "docs/indexes/indexes-hash.md", "status": "todo"},
-    {"file": "indexes-gist.html", "url": "https://www.postgresql.org/docs/17/indexes-gist.html", "title": "11.4. GiST", "target": "docs/indexes/indexes-gist.md", "status": "todo"},
-    {"file": "indexes-spgist.html", "url": "https://www.postgresql.org/docs/17/indexes-spgist.html", "title": "11.5. SP-GiST", "target": "docs/indexes/indexes-spgist.md", "status": "todo"},
-    {"file": "indexes-gin.html", "url": "https://www.postgresql.org/docs/17/indexes-gin.html", "title": "11.6. GIN", "target": "docs/indexes/indexes-gin.md", "status": "todo"},
-    {"file": "indexes-brin.html", "url": "https://www.postgresql.org/docs/17/indexes-brin.html", "title": "11.7. BRIN", "target": "docs/indexes/indexes-brin.md", "status": "todo"},
-    {"file": "TODO-11.8.html", "url": "", "title": "11.8 (уточнить)", "target": "docs/indexes/indexes-11-8.md", "status": "todo"},
-    {"file": "TODO-11.9.html", "url": "", "title": "11.9 (уточнить)", "target": "docs/indexes/indexes-11-9.md", "status": "todo"},
-    {"file": "TODO-11.10.html", "url": "", "title": "11.10 (уточнить)", "target": "docs/indexes/indexes-11-10.md", "status": "todo"},
-    {"file": "TODO-11.11.html", "url": "", "title": "11.11 (уточнить)", "target": "docs/indexes/indexes-11-11.md", "status": "todo"},
-    {"file": "TODO-11.12.html", "url": "", "title": "11.12 (уточнить)", "target": "docs/indexes/indexes-11-12.md", "status": "todo"},
+    {"file": "indexes-intro.html", "url": "https://www.postgresql.org/docs/17/indexes-intro.html", "title": "11.1. Introduction", "target": "docs/indexes/indexes-intro.md", "status": "ok"},
+    {"file": "indexes-types.html", "url": "https://www.postgresql.org/docs/17/indexes-types.html", "title": "11.2. Index Types", "target": "docs/indexes/indexes-types.md", "status": "ok"},
+    {"file": "indexes-multicolumn.html", "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html", "title": "11.3. Multicolumn Indexes", "target": "docs/indexes/indexes-multicolumn.md", "status": "ok"},
+    {"file": "indexes-ordering.html", "url": "https://www.postgresql.org/docs/17/indexes-ordering.html", "title": "11.4. Indexes and ORDER BY", "target": "docs/indexes/indexes-ordering.md", "status": "ok"},
+    {"file": "indexes-bitmap-scans.html", "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html", "title": "11.5. Combining Multiple Indexes", "target": "docs/indexes/indexes-bitmap-scans.md", "status": "ok"},
+    {"file": "indexes-unique.html", "url": "https://www.postgresql.org/docs/17/indexes-unique.html", "title": "11.6. Unique Indexes", "target": "docs/indexes/indexes-unique.md", "status": "ok"},
+    {"file": "indexes-expressional.html", "url": "https://www.postgresql.org/docs/17/indexes-expressional.html", "title": "11.7. Indexes on Expressions", "target": "docs/indexes/indexes-expressional.md", "status": "ok"},
+    {"file": "indexes-partial.html", "url": "https://www.postgresql.org/docs/17/indexes-partial.html", "title": "11.8. Partial Indexes", "target": "docs/indexes/indexes-partial.md", "status": "ok"},
+    {"file": "indexes-index-only-scans.html", "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html", "title": "11.9. Index-Only Scans and Covering Indexes", "target": "docs/indexes/indexes-index-only-scans.md", "status": "ok"},
+    {"file": "indexes-opclass.html", "url": "https://www.postgresql.org/docs/17/indexes-opclass.html", "title": "11.10. Operator Classes and Operator Families", "target": "docs/indexes/indexes-opclass.md", "status": "ok"},
+    {"file": "indexes-collations.html", "url": "https://www.postgresql.org/docs/17/indexes-collations.html", "title": "11.11. Indexes and Collations", "target": "docs/indexes/indexes-collations.md", "status": "ok"},
+    {"file": "indexes-examine.html", "url": "https://www.postgresql.org/docs/17/indexes-examine.html", "title": "11.12. Examining Index Usage", "target": "docs/indexes/indexes-examine.md", "status": "ok"},
     {"file": "using-explain.html", "url": "https://www.postgresql.org/docs/17/using-explain.html", "title": "14.1. Using EXPLAIN", "target": "docs/query-plans/using-explain.md", "status": "ok"}
   ]
 }

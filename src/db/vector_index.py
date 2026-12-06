@@ -21,14 +21,21 @@ def _point_id(chunk_id: str) -> int:
     return int(hashlib.sha256(chunk_id.encode("utf-8")).hexdigest()[:15], 16)
 
 
-def ensure_collection(client: QdrantClient, settings: Settings, scheme: str) -> None:
+def ensure_collection(client: QdrantClient, scheme: str, dimension: int) -> None:
+    if dimension <= 0:
+        raise ValueError("Размерность вектора должна быть положительной")
     name = collection_name(scheme)
     if client.collection_exists(name):
         client.delete_collection(name)
-    client.create_collection(name, vectors_config=VectorParams(size=settings.embed_dim, distance=Distance.COSINE))
+    client.create_collection(
+        collection_name=name,
+        vectors_config=VectorParams(size=dimension, distance=Distance.COSINE),
+    )
 
 
 def upsert_chunks(client: QdrantClient, scheme: str, chunks: list[Chunk], vectors: list[list[float]]) -> None:
+    if len(chunks) != len(vectors):
+        raise ValueError("Число фрагментов и векторов не совпадает")
     points = [
         PointStruct(id=_point_id(c.id), vector=v, payload=c.model_dump())
         for c, v in zip(chunks, vectors)

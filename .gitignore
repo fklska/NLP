@@ -2,9 +2,6 @@ __pycache__/
 *.pyc
 .env
 index_store/
-results/
-corpus/
 sample_corpus/
 sample_index/
-data/raw/*
-!data/raw/.gitkeep
+data/raw/

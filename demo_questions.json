@@ -1,0 +1,38 @@
+[
+  {
+    "id": "demo_fulltext",
+    "type": "demonstration",
+    "question": "Используй search_fulltext для терминов EXPLAIN ANALYZE и объясни, какие фактические показатели выполнения они позволяют увидеть.",
+    "expected_facts": ["EXPLAIN ANALYZE показывает фактическое время и число строк"],
+    "expected_sources": ["docs/query-plans/using-explain.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/using-explain.html"],
+    "note": "Демонстрация BM25."
+  },
+  {
+    "id": "demo_grep",
+    "type": "demonstration",
+    "question": "Найди через grep_corpus буквальную строку EXPLAIN ANALYZE в docs/query-plans и объясни, чем такой запрос отличается от обычного EXPLAIN.",
+    "expected_facts": ["EXPLAIN ANALYZE выполняет запрос и добавляет фактические показатели"],
+    "expected_sources": ["docs/query-plans/using-explain.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/using-explain.html"],
+    "note": "Демонстрация grep с ограничением каталога."
+  },
+  {
+    "id": "demo_list_read",
+    "type": "demonstration",
+    "question": "Сначала вызови list_dir для docs/indexes, затем открой indexes-types.md через read_file и ответь, какой индекс создаётся по умолчанию.",
+    "expected_facts": ["По умолчанию создаётся B-tree"],
+    "expected_sources": ["docs/indexes/indexes-types.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-types.html"],
+    "note": "Демонстрация маршрута list_dir → read_file."
+  },
+  {
+    "id": "demo_transition",
+    "type": "demonstration",
+    "question": "Начни с search_docs по вопросу о чтении строк без обращения к таблице, затем найди точный термин visibility map через grep_corpus и объясни его роль.",
+    "expected_facts": ["Visibility map позволяет установить, что строки страницы видимы всем транзакциям"],
+    "expected_sources": ["docs/indexes/indexes-index-only-scans.md"],
+    "expected_urls": ["https://www.postgresql.org/docs/17/indexes-index-only-scans.html"],
+    "note": "Демонстрация перехода от векторного поиска к grep."
+  }
+]

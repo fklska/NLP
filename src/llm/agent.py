@@ -6,23 +6,25 @@ from pathlib import Path
 
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langchain_core.prompts import ChatPromptTemplate
+from pydantic import ValidationError
 
-from src.llm.agent_tools import TOOLS, execute_tool
-from src.llm.baseline_rag import build_context, validate_against_context
-from src.db.chunk_store import ReverseIndex, chunks_path, load_chunks
-from src.utils.config import Settings, get_settings
+from src.llm.agent_tools import TOOLS, execute_tool, serialize_tool_result
+from src.llm.baseline_rag import _error_answer, build_context, build_source_refs, validate_against_context
+from src.utils.config import Settings
 from src.llm.chat import get_llm
 from src.utils.schemas import Answer, RunRecord
 
 SYSTEM_PROMPT = """Ты — агент, отвечающий на вопросы по документации PostgreSQL 17.
 Инструменты:
-- search_docs(query, k): векторный поиск по фрагментам корпуса.
+- search_docs(query): векторный поиск с тем же k, что в базовом RAG.
 - search_fulltext(query, k): полнотекстовый поиск BM25 по словам.
-- grep_corpus(pattern, path, regex): поиск текста в Markdown-файлах (путь, строки).
-- list_dir(path) и read_file(path, start_line, end_line): навигация по каталогам и чтение файлов.
-Стратегия: выбирай инструмент под задачу; при нехватке сведений меняй способ поиска или уточняй запрос.
+- grep_corpus(pattern, path, regex): буквальный или regex-поиск с ограничением пути.
+- list_dir(path) и read_file(path, start_line, end_line): навигация и чтение файлов.
+Выбирай инструмент под задачу; при нехватке сведений меняй способ поиска или уточняй запрос.
+Перед вызовом кратко объясняй, что проверяешь. После результата используй его при следующем выборе.
+Имя файла в списке каталога не подтверждает факт: прочитай содержимое или выполни поиск.
 Бюджет: не более {max_calls} вызовов инструментов на вопрос.
-В финальном ответе ссылайся в source_ids только на id фрагментов, которые вернули поисковые инструменты."""
+Финальный ответ будет построен отдельно только из фрагментов, связанных с результатами инструментов."""
 
 FINAL_SYSTEM = """Ты — ассистент по документации PostgreSQL 17.
 Ответь на вопрос, используя только предоставленные фрагменты.
@@ -36,33 +38,32 @@ FINAL_PROMPT = ChatPromptTemplate.from_messages(
 )
 
 
-def _fallback_context(journal: list[dict], settings: Settings) -> tuple[str, list[str]]:
-    rev = ReverseIndex(load_chunks(chunks_path(settings.index_dir)))
-    blocks: list[str] = []
-    ids: list[str] = []
-    seen_paths: list[str] = []
-    budget_each = max(settings.context_budget_chars // 2, 500)
-    for step in journal:
-        if step["tool"] != "read_file":
-            continue
-        path = step["args"].get("path") or ""
-        if path in seen_paths:
-            continue
-        seen_paths.append(path)
-        target = settings.corpus_dir / path
-        if not target.is_file():
-            continue
-        rel = target.relative_to(settings.corpus_dir).as_posix()
-        text = target.read_text(encoding="utf-8")[:budget_each]
-        blocks.append(f"[file] {rel}\n{text}")
-        n_lines = text.count("\n") + 1
-        ids.extend(rev.ids_for_lines(rel, 1, n_lines, settings.chunking))
-        if len(blocks) >= 2:
-            break
-    return "\n\n".join(blocks), list(dict.fromkeys(ids))
+def _note(content) -> str:
+    if not content:
+        return ""
+    if isinstance(content, str):
+        return content[:500]
+    return json.dumps(content, ensure_ascii=False)[:500]
 
 
-def run_agent(settings: Settings, question: str, max_calls: int | None = None, journal_path: Path | None = None) -> RunRecord:
+def _locations(data: dict) -> list[dict]:
+    locations = [
+        {"rel_path": match["rel_path"], "line_start": match["line"], "line_end": match["line"]}
+        for match in data.get("matches", [])
+    ]
+    if data.get("rel_path") and data.get("lines"):
+        start, end = data["lines"].split("-", 1)
+        locations.append({"rel_path": data["rel_path"], "line_start": int(start), "line_end": int(end)})
+    return locations
+
+
+def run_agent(
+    settings: Settings,
+    question: str,
+    max_calls: int | None = None,
+    journal_path: Path | None = None,
+    question_id: str = "",
+) -> RunRecord:
     max_calls = max_calls or settings.agent_max_tool_calls
     llm = get_llm(settings)
     llm_tools = llm.bind_tools(TOOLS)
@@ -73,88 +74,122 @@ def run_agent(settings: Settings, question: str, max_calls: int | None = None, j
     llm_calls = 0
     used = 0
     stop_reason = ""
+    error_stage = ""
+    error = ""
     started = time.perf_counter()
 
     while True:
-        resp = llm_tools.invoke(messages)
-        llm_calls += 1
-        messages.append(resp)
-        calls = getattr(resp, "tool_calls", None) or []
+        try:
+            response = llm_tools.invoke(messages)
+            llm_calls += 1
+        except Exception as exc:
+            stop_reason = "llm_error"
+            error_stage = "llm"
+            error = f"{type(exc).__name__}: {str(exc)[:300]}"
+            break
+        messages.append(response)
+        calls = getattr(response, "tool_calls", None) or []
         if not calls:
             stop_reason = stop_reason or "model_finished"
             break
-        for tc in calls:
+        for call in calls:
             if used >= max_calls:
                 stop_reason = "limit_reached"
                 break
-            data = execute_tool(tc["name"], tc["args"], settings) or {"ok": False, "error": "инструмент не вернул результат"}
+            data = execute_tool(call["name"], call["args"], settings) or {"ok": False, "error": "инструмент не вернул результат"}
             used += 1
-            tool_counts[tc["name"]] = tool_counts.get(tc["name"], 0) + 1
-            for ch in data.get("chunks", []):
-                seen.setdefault(ch["id"], ch)
+            tool_counts[call["name"]] = tool_counts.get(call["name"], 0) + 1
+            for chunk in data.get("chunks", []):
+                seen.setdefault(chunk["id"], chunk)
             journal.append({
                 "step": len(journal) + 1,
-                "tool": tc["name"],
-                "args": tc["args"],
-                "assistant_note": (resp.content or "")[:300],
-                "result_ids": [c["id"] for c in data.get("chunks", [])],
-                "chunk_ids": data.get("chunk_ids", []),
+                "tool": call["name"],
+                "args": call["args"],
+                "assistant_note": _note(response.content),
+                "result_ids": [chunk["id"] for chunk in data.get("chunks", [])],
+                "locations": _locations(data),
                 "ok": data.get("ok", True),
                 "error": data.get("error", ""),
+                "truncated": data.get("truncated", False),
             })
             messages.append(ToolMessage(
-                content=json.dumps(data, ensure_ascii=False)[: settings.tool_result_max_chars],
-                tool_call_id=tc["id"],
+                content=serialize_tool_result(data, settings.tool_result_max_chars),
+                tool_call_id=call["id"],
             ))
         if stop_reason == "limit_reached":
             break
 
-    context, context_ids = build_context(list(seen.values()), settings.context_budget_chars)
-    if not context:
-        context, context_ids = _fallback_context(journal, settings)
+    for index, step in enumerate(journal):
+        if index + 1 < len(journal):
+            step["next_tool"] = journal[index + 1]["tool"]
+            step["next_args"] = journal[index + 1]["args"]
+        else:
+            step["next_tool"] = "finish"
+            step["next_args"] = {}
 
+    items = list(seen.values())
+    context, context_ids = build_context(items, settings.context_budget_chars)
     final_llm_calls = 0
     if not context:
         answer = Answer(
             answer="Поиск по корпусу не вернул фрагментов, подтверждающих ответ.",
             status="insufficient_context",
             source_ids=[],
-            missing_info="Инструменты не нашли подходящих фрагментов.",
+            missing_info=error or "Инструменты не нашли подходящих фрагментов.",
         )
-        validation = {"ok": True, "unknown_ids": [], "notes": "пустая выдача инструментов, финальный LLM не вызывался"}
+        validation = {"ok": not error, "unknown_ids": [], "notes": "пустая выдача инструментов, финальный LLM не вызывался"}
     else:
         chain = FINAL_PROMPT | get_llm(settings).with_structured_output(Answer, method="json_schema")
         final_llm_calls = 1
         try:
             answer = chain.invoke({"question": question, "context": context})
+        except ValidationError as exc:
+            answer = _error_answer("validation", exc)
+            error_stage = "validation"
+            error = f"{type(exc).__name__}: {str(exc)[:300]}"
+            stop_reason = "validation_error"
         except Exception as exc:
-            answer = Answer(
-                answer="Не удалось получить структурированный ответ.",
-                status="insufficient_context",
-                source_ids=[],
-                missing_info=str(exc)[:300],
-            )
+            answer = _error_answer("llm", exc)
+            error_stage = "llm"
+            error = f"{type(exc).__name__}: {str(exc)[:300]}"
+            stop_reason = "llm_error"
         answer, validation = validate_against_context(answer, context_ids)
+        if error_stage:
+            validation["ok"] = False
+            validation["error_stage"] = error_stage
 
-    elapsed = time.perf_counter() - started
     record = RunRecord(
+        question_id=question_id,
         question=question,
         mode="agent",
         scheme=settings.chunking,
         status=answer.status,
         answer=answer.answer,
+        missing_info=answer.missing_info,
         source_ids=answer.source_ids,
+        sources=build_source_refs(answer.source_ids, items),
+        retrieved_ids=list(seen),
         context_ids=context_ids,
         validation=validation,
-        elapsed_s=round(elapsed, 2),
+        elapsed_s=round(time.perf_counter() - started, 2),
         llm_calls=llm_calls + final_llm_calls,
         tool_calls=tool_counts,
         stop_reason=stop_reason or "model_finished",
+        error_stage=error_stage,
+        error=error,
     )
     if journal_path:
         journal_path.parent.mkdir(parents=True, exist_ok=True)
         journal_path.write_text(json.dumps(
-            {"question": question, "max_tool_calls": max_calls, "stop_reason": record.stop_reason,
-             "steps": journal, "record": record.model_dump()},
-            ensure_ascii=False, indent=2), encoding="utf-8")
+            {
+                "question_id": question_id,
+                "question": question,
+                "max_tool_calls": max_calls,
+                "stop_reason": record.stop_reason,
+                "steps": journal,
+                "record": record.model_dump(),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ), encoding="utf-8")
     return record
