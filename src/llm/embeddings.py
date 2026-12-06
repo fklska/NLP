@@ -39,7 +39,7 @@ def _load_local_model(model_name: str, device: str):
         from sentence_transformers import SentenceTransformer
     except ImportError as exc:
         raise RuntimeError(
-            "Для локального эмбеддера установите requirements-local-embeddings.txt"
+            "Для локального эмбеддера установите requirements.txt"
         ) from exc
     return SentenceTransformer(model_name, device=device)
 

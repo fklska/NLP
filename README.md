@@ -25,8 +25,7 @@ EMBED_MODEL=embedder
 ### Локальный на CPU
 
 ```bash
-python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements-local-embeddings.txt
+python -m pip install -r requirements.txt
 ```
 
 ```env
@@ -36,7 +35,7 @@ LOCAL_EMBED_DEVICE=cpu
 EMBED_BATCH_SIZE=16
 ```
 
-Мультиязычная модель подходит для русских вопросов и английской документации. При первом запуске она скачивается с Hugging Face. Размерность вектора определяется автоматически. Кеш эмбеддингов разделён по backend, модели и устройству, поэтому после смены модели старые векторы не переиспользуются.
+Мультиязычная модель подходит для русских вопросов и английской документации. `torch` устанавливается автоматически как зависимость `sentence-transformers`; на Windows ставится CPU-сборка. При первом запуске модель скачивается с Hugging Face. Размерность вектора определяется автоматически. Кеш эмбеддингов разделён по backend, модели и устройству, поэтому после смены модели старые векторы не переиспользуются.
 
 ## Корпус
 
@@ -114,17 +113,6 @@ python -m src.cli report
 ```
 
 Отчёт включает сводные метрики, сравнение разбиения, покрытие инструментов и два разбора с фрагментами журналов.
-
-## Дополнительные демонстрации
-
-Если агент не использовал какой-либо способ поиска на основных 12 вопросах:
-
-```bash
-python -m src.cli evaluate --questions-file demo_questions.json --modes agent --prefix demo
-python -m src.cli report --questions-file demo_questions.json --prefix demo
-```
-
-В `demo_questions.json` есть BM25, grep, маршрут `list_dir → read_file` и переход от векторного поиска к grep.
 
 ## Тесты
 

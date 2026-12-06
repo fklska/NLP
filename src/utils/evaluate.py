@@ -256,9 +256,6 @@ def write_report(
             f"| {question['id']} | {question['type']} | {base_status} | {agent_status} | {elapsed} | {llm_calls} | {_tool_counts(agent_record)} |"
         )
     coverage_records = [("", record) for record in agent]
-    if prefix != "demo":
-        demo_records = _load_records(_paths(settings, "demo")["agent"])
-        coverage_records.extend(("demo", record) for record in demo_records)
     used_tools = set().union(*(set(record.tool_calls) for _, record in coverage_records)) if coverage_records else set()
     all_tools = {"search_docs", "search_fulltext", "grep_corpus", "list_dir", "read_file"}
     missing = sorted(all_tools - used_tools)
@@ -266,11 +263,11 @@ def write_report(
     if not coverage_records:
         lines.append("Агентский прогон ещё не выполнен.")
     elif missing:
-        lines.append("Не использованы: " + ", ".join(f"`{name}`" for name in missing) + ". Запустите подходящие вопросы из `demo_questions.json`.")
+        lines.append("Не использованы: " + ", ".join(f"`{name}`" for name in missing) + ".")
     elif not _has_navigation_route(coverage_records, settings):
-        lines.append("Все инструменты использованы, но маршрут `list_dir` → `read_file` не показан. Запустите `demo_list_read`.")
+        lines.append("Все инструменты использованы, но маршрут `list_dir` → `read_file` не показан.")
     else:
-        lines.append("В основных или демонстрационных журналах использованы все инструменты и показан маршрут `list_dir` → `read_file`.")
+        lines.append("В журналах использованы все инструменты и показан маршрут `list_dir` → `read_file`.")
     lines.append("")
     lines.extend(_chunking_section(settings, paths["chunking"]))
     lines.extend(["## Разбор случаев", ""])
